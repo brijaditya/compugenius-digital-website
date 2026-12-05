@@ -309,6 +309,8 @@ textarea{min-height:130px;resize:vertical}
 .ferr{font-size:14px;color:#c4321b;min-height:1em}
 .out{display:none;padding:14px;border-radius:12px;background:#eafaf9;color:#06323a;font-size:15px}
 .out.show{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn:disabled{opacity:.6;cursor:default}
 .out .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .out .btn.ghost{color:#06323a}
 /* legal pages */

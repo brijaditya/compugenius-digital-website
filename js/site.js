@@ -54,14 +54,19 @@ if(tabs.length){
   window.addEventListener("hashchange",fromHash);fromHash();
 }
 
-/* contact form: prepares an email, it does not send by itself */
-if($("form")){let text="";
-  $("form").addEventListener("submit",e=>{e.preventDefault();const v=id=>$(id).value.trim();
-    if(!v("f-name")||!/^\S+@\S+\.\S+$/.test(v("f-email"))){$("ferr").textContent="Please add your name and a valid email address.";$("out").classList.remove("show");return}
+/* contact form: sends the request to our inbox. If that fails, it offers the email app instead. */
+if($("form")){let text="",busy=false;
+  $("form").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const v=id=>$(id).value.trim();
+    $("ok").classList.remove("show");$("out").classList.remove("show");
+    if(!v("f-name")||!/^\S+@\S+\.\S+$/.test(v("f-email"))){$("ferr").textContent="Please add your name and a valid email address.";return}
     $("ferr").textContent="";
     text=[`Name: ${v("f-name")}`,`Email: ${v("f-email")}`,v("f-phone")&&`Phone or WhatsApp: ${v("f-phone")}`,v("f-biz")&&`Business: ${v("f-biz")}`,v("f-area")&&`Needs most: ${v("f-area")}`,pkgs.length&&`Packages: ${pkgs.join(", ")}`,quote.length&&`Services:\n${quote.map(id=>"- "+SV[id]).join("\n")}`,v("f-msg")&&`Details:\n${v("f-msg")}`].filter(Boolean).join("\n");
     $("mail").href=`mailto:info@compugeniusdigital.com?subject=${encodeURIComponent("Quote request from "+v("f-name"))}&body=${encodeURIComponent(text)}`;
-    $("out").classList.add("show")});
+    const d=new FormData();d.append("name",v("f-name"));d.append("email",v("f-email"));d.append("text",text);d.append("website",$("f-web").value);
+    busy=true;$("send").disabled=true;$("send").textContent="Sending...";let ok=false;
+    try{const r=await fetch("send.php",{method:"POST",body:d});ok=r.ok&&(await r.json()).ok===true}catch(x){}
+    busy=false;$("send").disabled=false;$("send").textContent="Send my request";
+    if(ok){$("form").reset();$("ok").classList.add("show")}else $("out").classList.add("show")});
   $("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent="Copied"}catch(x){e.target.textContent="Copy did not work. Please use the email button."}});
 }
 paint();

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://compugeniusdigital.com/#organization","name":"Compugenius Digital","legalName":"Compugenius Inc.","url":"https://compugeniusdigital.com/","logo":"https://compugeniusdigital.com/favicon.svg","image":"https://compugeniusdigital.com/og-image.jpg","slogan":"Your complete digital partner","description":"Compugenius Digital is the digital services brand of Compugenius Inc., registered in the USA since 2000. Websites, software and apps, automation, AI and online marketing for small and medium businesses.","email":"info@compugeniusdigital.com","address":{"@type":"PostalAddress","streetAddress":"8422 Crab Blossom Drive","addressLocality":"Cypress","addressRegion":"TX","postalCode":"77433","addressCountry":"US"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"City","name":"Cypress, Texas"},{"@type":"City","name":"Houston, Texas"},"Worldwide"],"parentOrganization":{"@type":"Organization","name":"Compugenius Inc.","foundingDate":"2000","address":{"@type":"PostalAddress","addressRegion":"TX","addressCountry":"US"}},"knowsAbout":["Website design","E-commerce websites","Custom software and apps","Business automation","AI voice agents","AI chatbots","Search engine optimization","Paid advertising","Social media management","YouTube growth","Content repurposing","Lead generation","Branding and design"]},{"@type":"WebSite","@id":"https://compugeniusdigital.com/#website","url":"https://compugeniusdigital.com/","name":"Compugenius Digital","publisher":{"@id":"https://compugeniusdigital.com/#organization"},"inLanguage":"en"},{"@type":"ContactPage","@id":"https://compugeniusdigital.com/contact.html#webpage","url":"https://compugeniusdigital.com/contact.html","name":"Contact Compugenius Digital | Get a Free Written Quote","description":"Tell us about your business and what you need. We reply by email with ideas and a clear written quote. Based in Cypress, Texas, working with clients worldwide.","inLanguage":"en","isPartOf":{"@id":"https://compugeniusdigital.com/#website"},"about":{"@id":"https://compugeniusdigital.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://compugeniusdigital.com/contact.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://compugeniusdigital.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://compugeniusdigital.com/contact.html"}]}]}</script>
 </head>
 <body>
@@ -52,9 +52,11 @@
     <div class="row2"><label for="f-phone">Phone or WhatsApp<input id="f-phone" type="tel" autocomplete="tel"></label><label for="f-biz">Business name<input id="f-biz" autocomplete="organization"></label></div>
     <label for="f-area">What do you need most?<select id="f-area"><option value="">Choose one</option><option>AI for my business</option><option>Get found</option><option>Win customers</option><option>Save time</option><option>Stay top of mind</option><option>Restaurants and cafes package</option><option>Salons and spas package</option><option>Clinics and health practices package</option><option>Real estate agents package</option><option>Shops and online stores package</option><option>Home services package</option><option>Coaches and consultants package</option><option>Gyms and fitness studios package</option><option>Schools and tutors package</option><option>Law, accounting and professional firms package</option><option>Event planners and photographers package</option><option>Nonprofits and community groups package</option><option>Something else</option></select></label>
     <label for="f-msg">Details<textarea id="f-msg" placeholder="What do you want to build or grow? Any deadline?"></textarea></label>
-    <button class="btn" type="submit">Prepare my request</button>
+    <p class="hp" aria-hidden="true"><label>Leave this field empty<input id="f-web" name="website" tabindex="-1" autocomplete="off"></label></p>
+    <button class="btn" type="submit" id="send">Send my request</button>
     <p class="ferr" id="ferr" role="alert"></p>
-    <div class="out" id="out"><b>Your request is ready to send.</b><p>Open it in your email app, or copy it and send it to info@compugeniusdigital.com.</p><div class="acts"><a class="btn" id="mail" href="mailto:info@compugeniusdigital.com">Open in email</a><button class="btn ghost" type="button" id="copy">Copy text</button></div></div>
+    <div class="out" id="ok" role="status"><b>Thank you. Your request has been sent.</b><p>We reply as soon as we can.</p></div>
+    <div class="out" id="out"><b>We could not send your request from this page.</b><p>Please open it in your email app, or copy it and send it to info@compugeniusdigital.com.</p><div class="acts"><a class="btn" id="mail" href="mailto:info@compugeniusdigital.com">Open in email</a><button class="btn ghost" type="button" id="copy">Copy text</button></div></div>
   </form>
 </div></section>
 </main>
@@ -68,6 +70,6 @@
   <div class="wrap legal"><span>&copy; <span class="yr">2026</span> Compugenius Inc. All rights reserved.</span><span>Compugenius Digital is a brand of Compugenius Inc.</span></div>
 </footer>
 <script src="js/data.js"></script>
-<script src="js/site.js"></script>
+<script src="js/site.js?v=2"></script>
 </body>
 </html>
