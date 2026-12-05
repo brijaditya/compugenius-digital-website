@@ -1,0 +1,4 @@
+# Send the www address to the main address
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.compugeniusdigital\.com$ [NC]
+RewriteRule ^(.*)$ https://compugeniusdigital.com/$1 [R=301,L]
