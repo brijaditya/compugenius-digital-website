@@ -1,4 +1,12 @@
-# Send the www address to the main address
 RewriteEngine On
+
+# Send the www address to the main address
 RewriteCond %{HTTP_HOST} ^www\.compugeniusdigital\.com$ [NC]
 RewriteRule ^(.*)$ https://compugeniusdigital.com/$1 [R=301,L]
+
+# Send /index.html to the main address, so the homepage has only one address
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://compugeniusdigital.com/ [R=301,L]
+
+# Friendly "page not found" page
+ErrorDocument 404 /404.html
