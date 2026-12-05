@@ -21,7 +21,8 @@ if ($name === '' || $text === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) 
 
 $to      = 'info@compugeniusdigital.com';
 $subject = '=?UTF-8?B?' . base64_encode('Quote request from ' . $name) . '?=';
-$body    = $text . "\n\n--\nSent from the contact form on compugeniusdigital.com";
+$foot    = "\n\n--\nSent from the contact form on compugeniusdigital.com";
+$body    = $text . $foot . ' (mailbox login)';
 $headers = implode("\r\n", [
   'From: Compugenius Digital website <info@compugeniusdigital.com>',
   'Reply-To: ' . $email,
@@ -55,5 +56,5 @@ function smtp_send($c, $to, $subject, $body, $headers) {
 $sent = false;
 $cfgFile = __DIR__ . '/../form-config.php';
 if (is_file($cfgFile)) { $cfg = include $cfgFile; if (is_array($cfg) && !empty($cfg['user']) && !empty($cfg['pass'])) $sent = smtp_send($cfg, $to, $subject, $body, $headers); }
-if (!$sent) $sent = @mail($to, $subject, $body, $headers, '-finfo@compugeniusdigital.com');
+if (!$sent) $sent = @mail($to, $subject, $text . $foot . ' (web server, no mailbox login)', $headers, '-finfo@compugeniusdigital.com');
 done((bool)$sent, $sent ? 200 : 500);
