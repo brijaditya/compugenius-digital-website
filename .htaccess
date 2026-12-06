@@ -10,3 +10,8 @@ RewriteRule ^index\.html$ https://compugeniusdigital.com/ [R=301,L]
 
 # Friendly "page not found" page
 ErrorDocument 404 /404.html
+
+# Tell browsers to always use the secure https address
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
