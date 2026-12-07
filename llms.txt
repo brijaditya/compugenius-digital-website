@@ -1,13 +1,13 @@
 # Compugenius Digital
 
-> Compugenius Digital is the digital services brand of Compugenius Inc., a company registered in Texas, USA, since 2000. It builds websites, software and apps, business automation, AI tools and online marketing for small and medium businesses. Based in Cypress, Texas (near Houston); all work is done online for clients in the USA and worldwide. The digital services are new with the company's relaunch.
+> Compugenius Digital is the digital services brand of Compugenius Inc., a company registered in Texas, USA, since 2000. It builds websites, software and apps, business automation, AI tools and online marketing for small and medium businesses. Based in Houston, Texas; all work is done online for clients in the USA and worldwide.
 
 Key facts:
 - Brand name: Compugenius Digital. Legal name: Compugenius Inc.
-- Address: 8422 Crab Blossom Drive, Cypress, TX 77433, USA
+- Based in: Houston, Texas, USA
 - Contact: info@compugeniusdigital.com
 - Who it is for: small and medium business owners, for example restaurants, salons, clinics, real estate agents, online stores, home services, coaches and consultants, and founders with a software or app idea.
-- Pricing: no fixed price list. Every client gets a written quote with the services, the timeline and the price before any work starts. One-time projects are paid half to start and half when ready. Monthly services are paid at the start of each month.
+- Pricing: services start at $99. Every client gets a written quote with the services, the timeline and the price before any work starts. One-time projects are paid half to start and half when ready. Monthly services are paid at the start of each month.
 - Not to be confused with CompuGenius in Canada or Compugenius in Mexico, which are separate companies.
 
 ## Main pages
@@ -15,7 +15,7 @@ Key facts:
 - [Services](https://compugeniusdigital.com/services.html): all 143 services in 16 groups, including websites, SEO, paid advertising, social media, YouTube growth, lead generation, online store growth, branding, business automation, AI voice agents, AI for business, custom software and apps, content repurposing, video and written content, and digital invitations
 - [Industry packages](https://compugeniusdigital.com/packages.html): ready-made packages for twelve kinds of business
 - [AI growth](https://compugeniusdigital.com/ai.html): AI voice agents, chatbots, workflow automation, AI-built software, AI content and AI search visibility
-- [Pricing](https://compugeniusdigital.com/pricing.html): how quotes and payment work
+- [Pricing](https://compugeniusdigital.com/pricing.html): services start at $99; how quotes and payment work
 - [About](https://compugeniusdigital.com/about.html): company facts and how the team works
 - [Contact](https://compugeniusdigital.com/contact.html): how to ask for a quote
 
@@ -52,7 +52,7 @@ Key facts:
 - [Nonprofits and community groups](https://compugeniusdigital.com/nonprofit-marketing.html): Website and marketing packages for nonprofits and community groups: donation website, social media, email newsletters, video and supporter follow-up.
 
 ## Local page
-- [Web design and digital marketing in Cypress, TX](https://compugeniusdigital.com/web-design-cypress-tx.html): Compugenius Digital is based in Cypress, Texas. Websites, SEO, AI and online marketing for small businesses in Cypress, Cy-Fair and Greater Houston.
+- [Web design and digital marketing in Cypress, TX](https://compugeniusdigital.com/web-design-cypress-tx.html): Compugenius Digital is based in Houston, Texas. Websites, SEO, AI and online marketing for small businesses in Cypress, Cy-Fair and Greater Houston.
 
 ## Blog
 - [Blog](https://compugeniusdigital.com/blog.html): Plain guides for small business owners on websites, AI voice agents, automation, Google and AI search. Written by the Compugenius Digital team.
