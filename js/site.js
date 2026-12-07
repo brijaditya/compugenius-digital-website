@@ -16,7 +16,8 @@ const paint=()=>{
   if($("qbtn"))$("qbtn").textContent=quote.length?`My quote (${quote.length})`:"Get a quote";
   document.querySelectorAll(".add").forEach(b=>{const on=quote.includes(+b.dataset.id);b.setAttribute("aria-pressed",on);b.textContent=on?"Added":"+ Quote"});
   document.querySelectorAll(".tier .btn[data-lbl]").forEach(b=>{const on=pkgs.includes(b.dataset.lbl);b.classList.toggle("done",on);b.textContent=on?`${b.dataset.name} added to quote`:`Add ${b.dataset.name} to my quote`});
-  if($("qlist"))$("qlist").innerHTML=(pkgs.length?`<p style="margin-top:8px;color:#e6eaff">Packages: ${pkgs.map(esc).join(", ")}</p>`:"")+(quote.length?`<ol>${quote.map(id=>`<li>${esc(SV[id])}<button type="button" class="lnk" data-rm="${id}" aria-label="Remove ${esc(SV[id])}">remove</button></li>`).join("")}</ol><button type="button" class="lnk" id="clr" style="margin:8px 0 0">clear all</button>`:`<p style="color:#9aa5d6;margin-top:8px">Nothing added yet. Choose a <a href="packages.html">package</a> or add <a href="services.html">services</a>.</p>`);
+  if($("qlist"))$("qlist").innerHTML=(pkgs.length?`<p style="margin-top:8px;color:#e6eaff">Packages: ${pkgs.map(esc).join(", ")}</p>`:"")+(quote.length?`<ol>${quote.map(id=>`<li>${esc(SV[id])}<button type="button" class="lnk" data-rm="${id}" aria-label="Remove ${esc(SV[id])}">remove</button></li>`).join("")}</ol><button type="button" class="lnk" id="clr" style="margin:8px 0 0">clear all</button>`:"");
+  if($("qlist"))$("qlist").parentNode.hidden=!(pkgs.length||quote.length);
 };
 document.addEventListener("click",e=>{
   const a=e.target.closest(".add");
