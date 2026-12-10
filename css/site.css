@@ -340,3 +340,12 @@ footer a:hover{text-decoration:underline}
 .q2{right:0;top:12%;--a:#3b4fd8;--b:#4fc1c6;animation-delay:-2s}
 .q3{right:2%;bottom:8%;--a:#4fc1c6;--b:#3b4fd8;animation-delay:-4s}
 .q4{left:2%;bottom:2%;--a:#e8452c;--b:#f7e463;animation-delay:-3s}
+/* service video (loads YouTube only after a click) */
+.vid{max-width:900px;margin:0 auto}
+.ytf{position:relative;aspect-ratio:16/9;margin-top:22px;border-radius:22px;overflow:hidden;background:#0b1433;box-shadow:0 20px 50px rgba(11,20,51,.22)}
+.ytf img{display:block;width:100%;height:100%;object-fit:cover}
+.ytf button{position:absolute;inset:0;width:100%;border:0;padding:0;background:transparent;cursor:pointer}
+.ytf button span{position:absolute;left:57%;top:79%;translate:-50% -50%;width:92px;height:92px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(247,228,99,.28),0 12px 30px rgba(0,0,0,.4);transition:transform .2s}
+.ytf button:hover span,.ytf button:focus-visible span{transform:scale(1.08)}
+.ytf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:600px){.ytf button span{width:58px;height:58px;box-shadow:0 0 0 6px rgba(247,228,99,.28),0 8px 20px rgba(0,0,0,.4)}}
