@@ -73,8 +73,8 @@ if($("form")){let text="",busy=false;
 paint();
 })();
 // Service videos: show a picture first, load YouTube only when the visitor presses play
-document.querySelectorAll(".ytf").forEach(box=>{const b=box.querySelector("button");if(!b)return;
-  b.addEventListener("click",()=>{const f=document.createElement("iframe");
+document.querySelectorAll(".ytf").forEach(box=>{const b=box.querySelector(".play");if(!b)return;
+  b.addEventListener("click",e=>{e.preventDefault();const f=document.createElement("iframe");
     f.src="https://www.youtube-nocookie.com/embed/"+box.dataset.yt+"?autoplay=1&rel=0&playsinline=1";
     f.title=box.dataset.title||"Video";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
     box.replaceChildren(f)},{once:true})});
