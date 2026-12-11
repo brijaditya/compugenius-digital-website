@@ -8,6 +8,9 @@ RewriteRule ^(.*)$ https://compugeniusdigital.com/$1 [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ https://compugeniusdigital.com/ [R=301,L]
 
+# Removed page: send old visitors and Google to the homepage
+RewriteRule ^web-design-cypress-tx\.html$ https://compugeniusdigital.com/ [R=301,L]
+
 # Friendly "page not found" page
 ErrorDocument 404 /404.html
 
