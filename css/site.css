@@ -458,3 +458,4 @@ p.bsum{display:block;margin:0;padding:10px 14px;border-radius:10px;background:#f
 .fab b{min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:14px}
 @media(max-width:600px){.fab:not([hidden]){display:inline-flex}.peek{top:auto;bottom:12px;right:12px}}
 @media(prefers-reduced-motion:reduce){.peek .tm,.peek .tick,.dbody li{animation:none!important}}
+@media(min-width:601px){nav.top .links a[href="book.html"]{display:none}}
