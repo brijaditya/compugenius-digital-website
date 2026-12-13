@@ -13,6 +13,7 @@ $SET = [
   'notice_hrs' => 12,                  // a call cannot be booked sooner than this many hours from now
   'days_ahead' => 30,                  // how far ahead people can book
   'closed'     => [],                  // days off, for example ['2026-12-25', '2027-01-01']
+  'meet_link'  => 'https://meet.google.com/zgu-jaky-wmf',   // the same Google Meet room is used for every call
   'team_email' => 'info@compugeniusdigital.com',
   'team_tz'    => 'Asia/Kolkata',      // the team email also shows the time in this time zone
 ];
@@ -90,7 +91,7 @@ $body = "A free call has been booked on the website.\n\n"
   . "SERVICES THEY PICKED\n" . ($list !== '' ? $list : 'None picked') . "\n\n"
   . "THEIR BUSINESS\n" . ($biz !== '' ? $biz : 'Not filled in') . "\n\n"
   . "HELP THEY NEED\n" . ($help !== '' ? $help : 'Not filled in') . "\n\n"
-  . "NEXT STEP\nReply to this email to send the customer the meeting link.\n\n--\nSent from the booking page on compugeniusdigital.com";
+  . "MEETING LINK\n" . $SET['meet_link'] . "\nThe customer already has this link in their confirmation email. Open it at the call time and let them in.\n\n--\nSent from the booking page on compugeniusdigital.com";
 $subject = '=?UTF-8?B?' . base64_encode('Call booked: ' . $name . ', ' . when($slot, $SET['timezone']) . ' Houston time') . '?=';
 $headers = implode("\r\n", array_merge([$from, 'Reply-To: ' . $email], $plain));
 if (!cg_mail($SET['team_email'], $subject, $body, $headers)) out(['ok' => false, 'why' => 'send'], 500);
@@ -105,11 +106,11 @@ if ($fh) {
 $body = "Hello $name,\n\nThank you. Your free call with Compugenius Digital is booked.\n\n"
   . "When: $theirs\nLength: " . $SET['minutes'] . " minutes\n\n"
   . ($list !== '' ? "What you picked:\n$list\n\n" : '')
-  . "We will email you the meeting link before the call.\n"
+  . "Join the call with this link (Google Meet):\n" . $SET['meet_link'] . "\n\n"
   . "Need a different time? Just reply to this email.\n\n"
   . "Compugenius Digital\ninfo@compugeniusdigital.com\nhttps://compugeniusdigital.com/";
 $subject = '=?UTF-8?B?' . base64_encode('Your call with Compugenius Digital is booked') . '?=';
 $headers = implode("\r\n", array_merge([$from, 'Reply-To: ' . $SET['team_email']], $plain));
 cg_mail($email, $subject, $body, $headers);
 
-out(['ok' => true]);
+out(['ok' => true, 'link' => $SET['meet_link']]);

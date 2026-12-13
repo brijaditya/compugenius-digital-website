@@ -30,11 +30,12 @@ $("bform").addEventListener("click",e=>{
 });
 
 const icsTime=t=>new Date(t*1000).toISOString().replace(/[-:]|\.\d{3}/g,"");
-const done=(t,list)=>{
-  const title="Call with Compugenius Digital",note="Free call with Compugenius Digital. We will email you the meeting link before the call."+(list?"\n\nYour list:\n"+list:"");
+const done=(t,list,link)=>{
+  const title="Call with Compugenius Digital",note="Free call with Compugenius Digital."+(link?"\n\nJoin with Google Meet: "+link:"")+(list?"\n\nYour list:\n"+list:"");
   $("bwhen").textContent=fullLbl(t)+(tz?" ("+tz.replace(/_/g," ")+")":"");
-  $("gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+icsTime(t)+"/"+icsTime(t+minutes*60)+"&details="+encodeURIComponent(note);
-  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Compugenius Digital//Booking//EN","BEGIN:VEVENT","UID:"+t+"@compugeniusdigital.com","DTSTAMP:"+icsTime(Date.now()/1000|0),"DTSTART:"+icsTime(t),"DTEND:"+icsTime(t+minutes*60),"SUMMARY:"+title,"DESCRIPTION:"+note.replace(/\n/g,"\\n").replace(/,/g,"\\,"),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  $("gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+icsTime(t)+"/"+icsTime(t+minutes*60)+"&details="+encodeURIComponent(note)+(link?"&location="+encodeURIComponent(link):"");
+  if(link&&$("blink")){$("blink").href=link;$("blink").textContent=link.replace("https://","")}
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Compugenius Digital//Booking//EN","BEGIN:VEVENT","UID:"+t+"@compugeniusdigital.com","DTSTAMP:"+icsTime(Date.now()/1000|0),"DTSTART:"+icsTime(t),"DTEND:"+icsTime(t+minutes*60),"SUMMARY:"+title,...(link?["LOCATION:"+link]:[]),"DESCRIPTION:"+note.replace(/\n/g,"\\n").replace(/,/g,"\\,"),"END:VEVENT","END:VCALENDAR"].join("\r\n");
   $("ics").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);
   $("bform").hidden=true;$("bdone").hidden=false;$("bdone").focus();$("bdone").scrollIntoView({block:"start"});if($("qbox"))$("qbox").hidden=true;
   if(window.CG_LIST)window.CG_LIST.clear();
@@ -50,7 +51,7 @@ $("bform").addEventListener("submit",async e=>{e.preventDefault();if(busy)return
   busy=true;$("bsend").disabled=true;$("bsend").textContent="Booking...";let j=null;
   try{const r=await fetch("book.php",{method:"POST",body:d});j=await r.json()}catch(x){}
   busy=false;$("bsend").disabled=false;$("bsend").textContent="Book my free call";
-  if(j&&j.ok)done(t,list);
+  if(j&&j.ok)done(t,list,j.link||"");
   else if(j&&j.why==="taken"){slot=0;$("berr").textContent="Sorry, that time was just taken. Please pick another time.";load()}
   else if(j&&j.why==="details")$("berr").textContent="Please check your name, email address and mobile number.";
   else $("bfail").classList.add("show");
