@@ -349,3 +349,27 @@ footer a:hover{text-decoration:underline}
 .ytf .play:hover span,.ytf .play:focus-visible span{transform:scale(1.08)}
 .ytf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:600px){.ytf .play span{width:58px;height:58px;box-shadow:0 0 0 6px rgba(247,228,99,.28),0 8px 20px rgba(0,0,0,.4)}}
+/* booking page */
+.bsteps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px;color:#d6dcff}
+.bsteps b{color:var(--sun);margin-right:6px}
+.qempty,.qmore{margin:10px 0 0;color:#d6dcff;font-size:15px}
+.quote a{color:#fff}
+.when{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+.when legend{font:700 18px "Red Hat Display",sans-serif;padding:0;margin-bottom:6px}
+.tzn,.load,.opt,.booked .small{font-size:14px;color:#4a5275;font-weight:400;margin:0}
+.days,.times{display:flex;flex-wrap:wrap;gap:8px}
+.days{max-height:150px;overflow:auto;padding:2px}
+.times{padding:2px}
+.chip{min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid #dfe3f2;background:#fff;color:#0b1433;font:600 15px "Red Hat Text",sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.picked{margin:0;font-weight:700;color:#0b1433;min-height:1.2em}
+#bform textarea{min-height:84px}
+.booked{background:#fff;color:var(--navy);padding:clamp(18px,3vw,30px);border-radius:16px;display:grid;gap:12px}
+.booked[hidden]{display:none}
+.booked h2{margin:0}.booked p{margin:0}
+.bwhen{font:700 19px "Red Hat Display",sans-serif;color:var(--blue)}
+.booked .acts{display:flex;flex-wrap:wrap;gap:10px}
+#bdone .btn.ghost{color:#0b1433}
+.booked{scroll-margin-top:110px}
+form[hidden]{display:none}

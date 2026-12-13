@@ -13,11 +13,11 @@ let quote=[],pkgs=[];
 try{quote=JSON.parse(localStorage.getItem("cg-quote")||"[]").filter(id=>SV[id]);pkgs=JSON.parse(localStorage.getItem("cg-pkgs")||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem("cg-quote",JSON.stringify(quote));localStorage.setItem("cg-pkgs",JSON.stringify(pkgs))}catch(e){}};
 const paint=()=>{
-  if($("qbtn"))$("qbtn").textContent=quote.length?`My quote (${quote.length})`:"Get a quote";
+  if($("qbtn")){const n=quote.length+pkgs.length;$("qbtn").textContent=n?`My list (${n}): book a call`:"Book a free call";$("qbtn").href="book.html"}
   document.querySelectorAll(".add").forEach(b=>{const on=quote.includes(+b.dataset.id);b.setAttribute("aria-pressed",on);b.textContent=on?"Added":"+ Quote"});
   document.querySelectorAll(".tier .btn[data-lbl]").forEach(b=>{const on=pkgs.includes(b.dataset.lbl);b.classList.toggle("done",on);b.textContent=on?`${b.dataset.name} added to quote`:`Add ${b.dataset.name} to my quote`});
   if($("qlist"))$("qlist").innerHTML=(pkgs.length?`<p style="margin-top:8px;color:#e6eaff">Packages: ${pkgs.map(esc).join(", ")}</p>`:"")+(quote.length?`<ol>${quote.map(id=>`<li>${esc(SV[id])}<button type="button" class="lnk" data-rm="${id}" aria-label="Remove ${esc(SV[id])}">remove</button></li>`).join("")}</ol><button type="button" class="lnk" id="clr" style="margin:8px 0 0">clear all</button>`:"");
-  if($("qlist"))$("qlist").parentNode.hidden=!(pkgs.length||quote.length);
+  if($("qempty")){$("qempty").hidden=!!(pkgs.length||quote.length)}else if($("qlist"))$("qlist").parentNode.hidden=!(pkgs.length||quote.length);
 };
 document.addEventListener("click",e=>{
   const a=e.target.closest(".add");
@@ -70,6 +70,7 @@ if($("form")){let text="",busy=false;
     if(ok){$("form").reset();$("ok").classList.add("show")}else $("out").classList.add("show")});
   $("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent="Copied"}catch(x){e.target.textContent="Copy did not work. Please use the email button."}});
 }
+window.CG_LIST={text:()=>[pkgs.length&&`Packages: ${pkgs.join(", ")}`,quote.length&&quote.map(id=>"- "+SV[id]).join("\n")].filter(Boolean).join("\n"),clear:()=>{quote=[];pkgs=[];save();paint()}};
 paint();
 })();
 // Service videos: show a picture first, load YouTube only when the visitor presses play
