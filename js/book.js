@@ -11,22 +11,33 @@ const fullLbl=t=>fmt({weekday:"long",month:"long",day:"numeric",year:"numeric"})
 let slots=[],minutes=30,day="",slot=0,busy=false;
 $("tzn").textContent=tz?"Times are shown in your time zone: "+tz.replace(/_/g," "):"Times are shown in your local time.";
 
+let step=1;
 const paint=()=>{
   const groups={};slots.forEach(t=>{(groups[dayKey(t)]=groups[dayKey(t)]||[]).push(t)});
   const keys=Object.keys(groups);
-  if(!keys.length){$("days").innerHTML='<p class="load">No open times right now. Please email us at info@compugeniusdigital.com.</p>';$("times").innerHTML="";return}
-  if(!groups[day])day=keys[0];
-  $("days").innerHTML=keys.map(k=>`<button type="button" class="chip" data-day="${k}" aria-pressed="${k===day}">${dayLbl(groups[k][0])}</button>`).join("");
-  $("times").innerHTML=groups[day].map(t=>`<button type="button" class="chip" data-slot="${t}" aria-pressed="${t===slot}">${timeLbl(t)}</button>`).join("");
-  $("picked").textContent=slot?`You picked ${fullLbl(slot)} (${minutes} minutes).`:"";
+  if(!keys.length){step=1;$("bstep").textContent="Pick a day";$("bsum").hidden=$("times").hidden=$("bfields").hidden=true;$("days").hidden=false;$("days").innerHTML='<p class="load">No open times right now. Please email us at info@compugeniusdigital.com.</p>';return}
+  if(step>1&&!groups[day]){step=1;slot=0}
+  if(step>2&&!slot)step=2;
+  $("bstep").textContent=["Step 1 of 3: Pick a day","Step 2 of 3: Pick a time","Step 3 of 3: Add your details"][step-1];
+  $("days").hidden=step!==1;$("times").hidden=step!==2;$("bfields").hidden=step!==3;$("bsum").hidden=step===1;
+  if(step===1)$("days").innerHTML=keys.map(k=>`<button type="button" class="chip" data-day="${k}">${dayLbl(groups[k][0])}</button>`).join("");
+  if(step===2)$("times").innerHTML=groups[day].map(t=>`<button type="button" class="chip" data-slot="${t}">${timeLbl(t)}</button>`).join("");
+  if(step>1)$("bsum").innerHTML=`<p><span>Day</span><b>${dayLbl(groups[day][0])}</b><button type="button" class="lnk" data-go="1">change</button></p>`+(step===3?`<p><span>Time</span><b>${timeLbl(slot)} (${minutes} minutes)</b><button type="button" class="lnk" data-go="2">change</button></p>`:"");
 };
 const load=async()=>{
   try{const r=await fetch("book.php",{cache:"no-store"});const j=await r.json();if(!j.ok)throw 0;slots=j.slots;minutes=j.minutes;if(!slots.includes(slot))slot=0;paint()}
   catch(e){$("days").innerHTML='<p class="load">We could not load the open times. Please refresh the page, or email us at info@compugeniusdigital.com.</p>'}
 };
 $("bform").addEventListener("click",e=>{
-  const d=e.target.closest("[data-day]");if(d){day=d.dataset.day;slot=0;paint();return}
-  const s=e.target.closest("[data-slot]");if(s){slot=+s.dataset.slot;$("berr").textContent="";paint()}
+  const d=e.target.closest("[data-day]"),s=e.target.closest("[data-slot]"),g=e.target.closest("[data-go]");
+  if(!d&&!s&&!g)return;
+  $("berr").textContent="";
+  if(d){day=d.dataset.day;slot=0;step=2}
+  if(s){slot=+s.dataset.slot;step=3}
+  if(g){step=+g.dataset.go;slot=0}
+  paint();
+  if(s)$("b-name").focus({preventScroll:true});
+  $("bform").scrollIntoView({block:"nearest"});
 });
 
 const icsTime=t=>new Date(t*1000).toISOString().replace(/[-:]|\.\d{3}/g,"");
@@ -43,7 +54,7 @@ const done=(t,list,link)=>{
 
 $("bform").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const v=id=>$(id).value.trim();
   $("bfail").classList.remove("show");
-  if(!slot){$("berr").textContent="Please pick a day and a time for the call.";return}
+  if(step<3||!slot)return;
   if(!v("b-name")||!/^\S+@\S+\.\S+$/.test(v("b-email"))||v("b-phone").replace(/\D/g,"").length<7){$("berr").textContent="Please add your name, a valid email address and your mobile number.";return}
   $("berr").textContent="";
   const list=window.CG_LIST?window.CG_LIST.text():"",t=slot;

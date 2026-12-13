@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261213b">
+<link rel="stylesheet" href="css/site.css?v=20261213c">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://compugeniusdigital.com/#organization","name":"Compugenius Digital","legalName":"Compugenius Inc.","url":"https://compugeniusdigital.com/","logo":"https://compugeniusdigital.com/favicon.svg","image":"https://compugeniusdigital.com/og-image.jpg","slogan":"Your complete digital partner","description":"Compugenius Digital is the digital services brand of Compugenius Inc., registered in the USA since 2000. Websites, software and apps, automation, AI and online marketing for small and medium businesses.","email":"info@compugeniusdigital.com","address":{"@type":"PostalAddress","addressLocality":"Houston","addressRegion":"TX","addressCountry":"US"},"priceRange":"From $99","areaServed":[{"@type":"Country","name":"United States"},{"@type":"City","name":"Cypress, Texas"},{"@type":"City","name":"Houston, Texas"},"Worldwide"],"parentOrganization":{"@type":"Organization","name":"Compugenius Inc.","foundingDate":"2000","address":{"@type":"PostalAddress","addressRegion":"TX","addressCountry":"US"}},"knowsAbout":["Website design","E-commerce websites","Custom software and apps","Business automation","AI voice agents","AI chatbots","Search engine optimization","Paid advertising","Social media management","YouTube growth","Content repurposing","Lead generation","Branding and design"]},{"@type":"WebSite","@id":"https://compugeniusdigital.com/#website","url":"https://compugeniusdigital.com/","name":"Compugenius Digital","publisher":{"@id":"https://compugeniusdigital.com/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://compugeniusdigital.com/book.html#webpage","url":"https://compugeniusdigital.com/book.html","name":"Book a Free Call | Compugenius Digital","description":"Pick the services you are interested in, choose a time that suits you and book a free call with our team. We reply with ideas and a clear written quote.","inLanguage":"en","isPartOf":{"@id":"https://compugeniusdigital.com/#website"},"about":{"@id":"https://compugeniusdigital.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://compugeniusdigital.com/book.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://compugeniusdigital.com/"},{"@type":"ListItem","position":2,"name":"Book a free call","item":"https://compugeniusdigital.com/book.html"}]}]}</script>
 </head>
 <body>
@@ -40,22 +40,24 @@
   <div>
     <h1>Book a free call</h1>
     <p class="lede">Pick a time that suits you. On the call we look at your business, answer your questions and guide you to the right services. After the call we send you a clear written quote and a secure payment link.</p>
-    <ol class="bsteps"><li><b>1.</b> Check your list of services</li><li><b>2.</b> Pick a day and a time</li><li><b>3.</b> Add your details and book</li></ol>
+    <ol class="bsteps"><li><b>1.</b> Pick a day</li><li><b>2.</b> Pick a time</li><li><b>3.</b> Add your details and book</li></ol>
     <div class="quote" id="qbox"><b>Your list</b><div id="qlist"></div><p id="qempty" class="qempty">You have not picked any service yet. That is fine: you can still book a call, or <a href="services.html">add services to your list</a> first.</p><p class="qmore"><a href="services.html">+ Add more services</a></p></div>
   </div>
   <form id="bform" novalidate>
-    <fieldset class="when"><legend>Pick a day and a time</legend>
+    <fieldset class="when"><legend id="bstep">Step 1 of 3: Pick a day</legend>
       <p class="tzn" id="tzn"></p>
-      <div class="days" id="days" role="group" aria-label="Day"><p class="load">Loading open times...</p></div>
-      <div class="times" id="times" role="group" aria-label="Time"></div>
-      <p class="picked" id="picked" role="status"></p>
+      <div class="bsum" id="bsum" hidden></div>
+      <div class="days" id="days" role="group" aria-label="Day"><p class="load">Loading open days...</p></div>
+      <div class="times" id="times" role="group" aria-label="Time" hidden></div>
     </fieldset>
+    <div class="bfields" id="bfields" hidden>
     <div class="row2"><label for="b-name">Name<input id="b-name" autocomplete="name" required></label><label for="b-email">Email<input id="b-email" type="email" autocomplete="email" required></label></div>
     <label for="b-phone">Mobile number<input id="b-phone" type="tel" autocomplete="tel" required placeholder="With country code, for example +1 713 555 0100"></label>
     <label for="b-biz">What kind of business do you run? <span class="opt">(optional)</span><textarea id="b-biz" rows="2" placeholder="For example: a dental clinic with two locations"></textarea></label>
     <label for="b-help">What help do you need from us? <span class="opt">(optional)</span><textarea id="b-help" placeholder="Anything that helps us prepare for the call"></textarea></label>
-    <p class="hp" aria-hidden="true"><label>Leave this field empty<input id="b-web" name="website" tabindex="-1" autocomplete="off"></label></p>
     <button class="btn" type="submit" id="bsend">Book my free call</button>
+    </div>
+    <p class="hp" aria-hidden="true"><label>Leave this field empty<input id="b-web" name="website" tabindex="-1" autocomplete="off"></label></p>
     <p class="ferr" id="berr" role="alert"></p>
     <div class="out" id="bfail"><b>We could not book the call from this page.</b><p>Please email us at <a href="mailto:info@compugeniusdigital.com">info@compugeniusdigital.com</a> with the time you would like, or use the <a href="contact.html">contact form</a>.</p></div>
   </form>
@@ -79,7 +81,7 @@
   <div class="wrap legal"><span>&copy; <span class="yr">2026</span> Compugenius Inc. All rights reserved.</span><span>Compugenius Digital is a brand of Compugenius Inc.</span></div>
 </footer>
 <script src="js/data.js?v=20261210b"></script>
-<script src="js/site.js?v=20261213b"></script>
-<script src="js/book.js?v=20261213b"></script>
+<script src="js/site.js?v=20261213c"></script>
+<script src="js/book.js?v=20261213c"></script>
 </body>
 </html>
