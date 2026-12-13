@@ -6,9 +6,9 @@
 /* ---------- SETTINGS: change these to change when calls can be booked ---------- */
 $SET = [
   'timezone'   => 'America/Chicago',   // the hours below are in Houston, Texas time
-  'days'       => [1, 2, 3, 4, 5],     // 1 = Monday ... 7 = Sunday
-  'start'      => '08:00',             // first call starts
-  'end'        => '12:00',             // last call ends
+  'days'       => [1, 2, 3, 4, 5, 6, 7], // 1 = Monday ... 7 = Sunday
+  'start'      => '10:00',             // first call starts
+  'end'        => '18:00',             // last call ends
   'minutes'    => 30,                  // length of one call
   'notice_hrs' => 12,                  // a call cannot be booked sooner than this many hours from now
   'days_ahead' => 30,                  // how far ahead people can book
