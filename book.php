@@ -70,7 +70,8 @@ $help  = str_replace("\r", '', field('help', 3000));
 $list  = str_replace("\r", '', field('services', 6000));
 $slot  = (int)field('slot', 12);
 $vtz   = line(field('tz', 60));
-if (!in_array($vtz, DateTimeZone::listIdentifiers(), true)) $vtz = '';
+if (!preg_match('~^[A-Za-z0-9_+\-/]{1,60}$~', $vtz)) $vtz = '';
+if ($vtz !== '') { try { new DateTimeZone($vtz); } catch (Throwable $e) { $vtz = ''; } }
 
 if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen(preg_replace('/\D/', '', $phone)) < 7) out(['ok' => false, 'why' => 'details'], 422);
 
