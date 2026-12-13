@@ -12,8 +12,47 @@ if($("menu"))$("menu").addEventListener("click",()=>{const o=$("links").classLis
 let quote=[],pkgs=[];
 try{quote=JSON.parse(localStorage.getItem("cg-quote")||"[]").filter(id=>SV[id]);pkgs=JSON.parse(localStorage.getItem("cg-pkgs")||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem("cg-quote",JSON.stringify(quote));localStorage.setItem("cg-pkgs",JSON.stringify(pkgs))}catch(e){}};
+
+/* my list: a small card slides in from the right when something is added, and a side panel shows the whole list.
+   Not used on the booking page, which already shows the list. */
+const onBook=!!$("qbox");let peekT=0,lastFocus=null;
+if(!onBook){const box=document.createElement("div");
+  box.innerHTML=`<div class="peek" id="peek" role="status" aria-live="polite"><i class="tm" id="peek-tm"></i>
+<span class="tick" id="peek-i" aria-hidden="true"></span>
+<div class="tx"><b id="peek-t"></b><span id="peek-n"></span></div>
+<button type="button" class="cx" id="peek-x" aria-label="Close this message">&times;</button>
+<p id="peek-c"></p>
+<div class="acts"><button type="button" class="btn ghost" id="peek-v">See my list</button><a class="btn" href="book.html">Book a free call</a></div></div>
+<button type="button" class="fab" id="fab" hidden>My list <b id="fab-n"></b></button>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-h">
+<header><h2 id="dr-h">My list</h2><span id="dr-c"></span><button type="button" class="cx" id="dr-x" aria-label="Close my list">&times;</button></header>
+<div class="dbody" id="dr-b"></div>
+<footer id="dr-f"><a class="btn" href="book.html">Book a free call</a><p>The call is free. We go through your list with you, then send a written quote.</p><button type="button" class="lnk" data-clr>Clear my list</button></footer></aside>`;
+  document.body.append(...box.children)}
+const items=n=>`${n} ${n===1?"item":"items"}`;
+const TICK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',MINUS='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg>';
+const hidePeek=()=>{clearTimeout(peekT);if($("peek"))$("peek").classList.remove("on")};
+const peek=(name,added,title)=>{if(onBook||$("drawer").classList.contains("open"))return;const p=$("peek"),n=quote.length+pkgs.length;
+  p.classList.toggle("off",!added);$("peek-i").innerHTML=added?TICK:MINUS;
+  $("peek-t").textContent=title||(added?"Added to your list":"Removed from your list");$("peek-n").textContent=name;
+  $("peek-c").textContent=n?`${items(n)} in your list`:"Your list is empty now";
+  p.classList.remove("run");void p.offsetWidth;p.classList.add("on","run");
+  clearTimeout(peekT);peekT=setTimeout(hidePeek,5000)};
+const openList=()=>{if(onBook)return;hidePeek();lastFocus=document.activeElement;$("drawer").classList.add("open");$("shade").classList.add("open");document.documentElement.style.overflow="hidden";$("dr-x").focus()};
+const closeList=()=>{if(onBook||!$("drawer").classList.contains("open"))return;$("drawer").classList.remove("open");$("shade").classList.remove("open");document.documentElement.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()};
+if(!onBook){
+  $("peek").addEventListener("mouseenter",()=>{clearTimeout(peekT);$("peek").classList.remove("run")});
+  $("peek").addEventListener("mouseleave",()=>{peekT=setTimeout(hidePeek,2000)});
+  document.addEventListener("keydown",e=>{const d=$("drawer");
+    if(e.key==="Escape"){if(d.classList.contains("open"))closeList();else hidePeek();return}
+    if(e.key==="Tab"&&d.classList.contains("open")){const f=[...d.querySelectorAll("a[href],button")].filter(x=>x.offsetParent);if(!f.length)return;
+      const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!d.contains(document.activeElement)){e.preventDefault();a.focus()}}});
+}
 const paint=()=>{
-  if($("qbtn")){const n=quote.length+pkgs.length;$("qbtn").textContent=n?`My list (${n}): book a call`:"Book a free call";$("qbtn").href="book.html"}
+  if(!onBook){const n=quote.length+pkgs.length;$("fab").hidden=!n;$("fab-n").textContent=n;$("dr-c").textContent=n?items(n):"";$("dr-f").hidden=!n;
+    $("dr-b").innerHTML=n?(pkgs.length?`<h3>Packages</h3><ul>${pkgs.map(p=>`<li><span>${esc(p)}</span><button type="button" data-rmp="${esc(p)}" aria-label="Remove ${esc(p)}">&times;</button></li>`).join("")}</ul>`:"")+(quote.length?`<h3>Services</h3><ol>${quote.map(id=>`<li><span>${esc(SV[id])}</span><button type="button" data-rm="${id}" aria-label="Remove ${esc(SV[id])}">&times;</button></li>`).join("")}</ol>`:""):`<div class="none"><b>Your list is empty.</b><p>Press "+ Quote" on any service and it will show here.</p><a class="btn" href="services.html">See all services</a></div>`}
+  if($("qbtn")){const n=quote.length+pkgs.length;$("qbtn").textContent=n?`My list (${n})`:"Book a free call";$("qbtn").href="book.html"}
   document.querySelectorAll(".add").forEach(b=>{const on=quote.includes(+b.dataset.id);b.setAttribute("aria-pressed",on);b.textContent=on?"Added":"+ Quote"});
   document.querySelectorAll(".tier .btn[data-lbl]").forEach(b=>{const on=pkgs.includes(b.dataset.lbl);b.classList.toggle("done",on);b.textContent=on?`${b.dataset.name} added to quote`:`Add ${b.dataset.name} to my quote`});
   if($("qlist"))$("qlist").innerHTML=(pkgs.length?`<p style="margin-top:8px;color:#e6eaff">Packages: ${pkgs.map(esc).join(", ")}</p>`:"")+(quote.length?`<ol>${quote.map(id=>`<li>${esc(SV[id])}<button type="button" class="lnk" data-rm="${id}" aria-label="Remove ${esc(SV[id])}">remove</button></li>`).join("")}</ol><button type="button" class="lnk" id="clr" style="margin:8px 0 0">clear all</button>`:"");
@@ -21,12 +60,20 @@ const paint=()=>{
 };
 document.addEventListener("click",e=>{
   const a=e.target.closest(".add");
-  if(a){const id=+a.dataset.id;quote=quote.includes(id)?quote.filter(x=>x!==id):[...quote,id];save();paint();return}
+  if(a){const id=+a.dataset.id,on=!quote.includes(id);quote=on?[...quote,id]:quote.filter(x=>x!==id);save();paint();peek(SV[id]||"",on);return}
   const t=e.target.closest(".tier .btn[data-lbl]");
-  if(t){if(!pkgs.includes(t.dataset.lbl))pkgs.push(t.dataset.lbl);t.dataset.ids.split(",").forEach(s=>{if(SV[+s]&&!quote.includes(+s))quote.push(+s)});save();paint();return}
+  if(t){if(!pkgs.includes(t.dataset.lbl))pkgs.push(t.dataset.lbl);t.dataset.ids.split(",").forEach(s=>{if(SV[+s]&&!quote.includes(+s))quote.push(+s)});save();paint();peek(t.dataset.lbl,true,"Package added to your list");return}
   const rm=e.target.closest("[data-rm]");
-  if(rm){quote=quote.filter(x=>x!==+rm.dataset.rm);save();paint();return}
-  if(e.target.id==="clr"){quote=[];pkgs=[];save();paint()}
+  const inList=!onBook&&$("drawer").classList.contains("open");
+  if(rm){quote=quote.filter(x=>x!==+rm.dataset.rm);save();paint();if(inList)$("dr-x").focus();return}
+  const rp=e.target.closest("[data-rmp]");
+  if(rp){pkgs=pkgs.filter(x=>x!==rp.dataset.rmp);save();paint();if(inList)$("dr-x").focus();return}
+  if(e.target.id==="clr"||e.target.closest("[data-clr]")){quote=[];pkgs=[];save();paint();if(inList)$("dr-x").focus();return}
+  if(onBook)return;
+  if(e.target.closest("#peek-x")){hidePeek();return}
+  if(e.target.closest("#peek-v,#fab")){openList();return}
+  if(e.target.closest("#dr-x,#shade")){closeList();return}
+  if(e.target.closest("#qbtn")&&quote.length+pkgs.length){e.preventDefault();openList()}
 });
 
 /* services page: search, contents highlight, jump to one service */

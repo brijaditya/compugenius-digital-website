@@ -410,3 +410,51 @@ button.cd:hover{background:#d3d8ff}
 .dh{margin:0;font-size:22px}
 p.bsum{display:block;margin:0;padding:10px 14px;border-radius:10px;background:#f1f3fb;color:#0b1433;font-weight:600}
 @media(max-width:640px){.calwrap{flex-direction:column}.cal{max-width:none;width:100%;flex:none}.tcol{flex:none;width:100%}.tcol .times{max-height:none;grid-template-columns:repeat(2,minmax(0,1fr))}.tsel{grid-column:1/-1}}
+
+/* my list: the card that slides in from the right after "+ Quote", the side panel and the phone button */
+.peek{position:fixed;z-index:40;top:92px;right:max(16px,2vw);width:min(370px,calc(100vw - 24px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:20px 16px 16px;border-radius:18px;background:var(--navy);color:#fff;border:1px solid #26346a;box-shadow:0 24px 60px rgba(6,12,40,.38);overflow:hidden;transform:translateX(calc(100% + 48px));visibility:hidden;transition:transform .42s cubic-bezier(.2,.9,.25,1.12),visibility 0s .42s}
+.peek.on{transform:none;visibility:visible;transition-delay:0s}
+.peek .tm{position:absolute;left:0;right:0;top:0;height:5px;transform-origin:left;background:linear-gradient(90deg,var(--blue) 0 25%,var(--teal) 25% 50%,var(--sun) 50% 75%,var(--red) 75%)}
+.peek.run .tm{animation:peektm 5s linear forwards}
+@keyframes peektm{to{transform:scaleX(0)}}
+.peek .tick{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#06232a}
+.peek.on .tick{animation:peekpop .5s .12s cubic-bezier(.2,.9,.3,1.6) backwards}
+@keyframes peekpop{from{transform:scale(.2);opacity:0}}
+.peek.off .tick{background:#2a3870;color:#c9d1ff}
+.peek .tx{display:grid;gap:1px;min-width:0}
+.peek .tx b{font:500 13px "Red Hat Text",sans-serif;color:#aab3d9}
+.peek .tx span{font:700 17px/1.25 "Red Hat Display",sans-serif;overflow-wrap:anywhere}
+.peek p{grid-column:1 / -1;margin:4px 0 0;font-size:14px;color:#c9d1ff}
+.peek .acts{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.peek .btn{min-height:42px;padding:0 10px;font-size:15px;white-space:nowrap}
+.cx{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:inherit;font:400 26px/1 "Red Hat Text",sans-serif;cursor:pointer;opacity:.75;align-self:start}
+.cx:hover{opacity:1;background:rgba(127,140,200,.18)}
+.shade{position:fixed;inset:0;z-index:50;background:rgba(6,12,40,.55);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.shade.open{opacity:1;visibility:visible;transition-delay:0s}
+.drawer{position:fixed;z-index:51;top:0;right:0;bottom:0;width:min(430px,100vw);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);box-shadow:-24px 0 60px rgba(6,12,40,.3);transform:translateX(104%);visibility:hidden;transition:transform .36s cubic-bezier(.2,.8,.2,1),visibility 0s .36s}
+.drawer.open{transform:none;visibility:visible;transition-delay:0s}
+.drawer header{display:flex;align-items:center;gap:10px;padding:18px 16px 18px 24px;background:var(--navy);color:#fff;border-bottom:5px solid;border-image:linear-gradient(90deg,var(--blue) 0 25%,var(--teal) 25% 50%,var(--sun) 50% 75%,var(--red) 75%) 1}
+.drawer header h2{font-size:24px}
+.drawer header span{font:600 13px "Red Hat Text",sans-serif;color:var(--navy);background:var(--sun);border-radius:999px;padding:3px 10px}
+.drawer header span:empty{display:none}
+.drawer header .cx{margin-left:auto;align-self:center}
+.dbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 24px 24px}
+.dbody h3{font:700 13px "Red Hat Text",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:20px 0 6px}
+.dbody ul,.dbody ol{list-style:none;margin:0;padding:0;counter-reset:n}
+.dbody li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;animation:drin .3s backwards}
+@keyframes drin{from{opacity:0;transform:translateX(16px)}}
+.dbody li::before{counter-increment:n;content:counter(n);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--mut);font:700 13px "Red Hat Text",sans-serif}
+.dbody ul li::before{content:"";background:var(--sun)}
+.dbody li button{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--mut);font:400 22px/1 "Red Hat Text",sans-serif;cursor:pointer}
+.dbody li button:hover{background:var(--soft);color:var(--red)}
+.dbody .none{display:grid;gap:8px;justify-items:start;padding:36px 0}
+.dbody .none b{font:800 22px "Red Hat Display",sans-serif}
+.dbody .none p{margin:0 0 10px;color:var(--mut)}
+.drawer footer{display:grid;gap:8px;padding:16px 24px 18px;border-top:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.drawer footer[hidden]{display:none}
+.drawer footer p{margin:0;font-size:14px;color:var(--mut);text-align:center}
+.drawer footer .lnk{margin:0;justify-self:center;color:var(--mut)}
+.fab{display:none;position:fixed;z-index:30;right:14px;bottom:14px;min-height:50px;padding:0 18px;border-radius:999px;border:0;background:var(--sun);color:var(--navy);font:700 16px "Red Hat Text",sans-serif;cursor:pointer;align-items:center;gap:8px;box-shadow:0 12px 30px rgba(6,12,40,.35)}
+.fab b{min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:14px}
+@media(max-width:600px){.fab:not([hidden]){display:inline-flex}.peek{top:auto;bottom:12px;right:12px}}
+@media(prefers-reduced-motion:reduce){.peek .tm,.peek .tick,.dbody li{animation:none!important}}
