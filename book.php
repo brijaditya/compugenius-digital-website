@@ -15,6 +15,7 @@ $SET = [
   'closed'     => [],                  // days off, for example ['2026-12-25', '2027-01-01']
   'meet_link'  => 'https://meet.google.com/zgu-jaky-wmf',   // the same Google Meet room is used for every call
   'team_email' => 'info@compugeniusdigital.com',
+  'copy_to'    => ['sam@compugeniusdigital.com'],   // every booking email is also sent to these addresses
   'team_tz'    => 'Asia/Kolkata',      // the team email also shows the time in this time zone
 ];
 /* ------------------------------------------------------------------------------ */
@@ -96,6 +97,7 @@ $body = "A free call has been booked on the website.\n\n"
 $subject = '=?UTF-8?B?' . base64_encode('Call booked: ' . $name . ', ' . when($slot, $SET['timezone']) . ' Houston time') . '?=';
 $headers = implode("\r\n", array_merge([$from, 'Reply-To: ' . $email], $plain));
 if (!cg_mail($SET['team_email'], $subject, $body, $headers)) out(['ok' => false, 'why' => 'send'], 500);
+foreach ($SET['copy_to'] as $cc) cg_mail($cc, $subject, $body, $headers);
 
 /* 2. keep the time, so nobody else can book it */
 if ($fh) {
