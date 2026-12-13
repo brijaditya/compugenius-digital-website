@@ -21,3 +21,15 @@ ErrorDocument 404 /404.html
 <IfModule mod_headers.c>
 Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
 </IfModule>
+
+# Visitors always get the newest pages, styles and scripts without clearing their cache.
+# The browser asks the server "has this changed?" on each visit. If not, it reuses its saved copy.
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|php|css|js|xml|txt)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+# Pictures and icons change rarely, so browsers may keep them for one day.
+<FilesMatch "\.(webp|jpg|jpeg|png|svg|ico)$">
+Header set Cache-Control "public, max-age=86400"
+</FilesMatch>
+</IfModule>
