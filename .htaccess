@@ -8,6 +8,9 @@ RewriteRule ^(.*)$ https://compugeniusdigital.com/$1 [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ https://compugeniusdigital.com/ [R=301,L]
 
+# The contact page is replaced by the booking page
+RewriteRule ^contact\.html$ https://compugeniusdigital.com/book.html [R=301,L]
+
 # Removed page: send old visitors and Google to the homepage
 RewriteRule ^web-design-cypress-tx\.html$ https://compugeniusdigital.com/ [R=301,L]
 
