@@ -463,3 +463,24 @@ p.bsum{display:block;margin:0;padding:10px 14px;border-radius:10px;background:#f
 .bigprice{font-size:clamp(40px,7vw,84px);line-height:1.05;margin-bottom:18px}
 .bigprice span{color:var(--sun)}
 .lede.big{font-size:clamp(20px,2.4vw,26px);color:#fff;font-weight:600;max-width:820px}
+
+/* home: six services, fit, mid buttons (14 Dec 2026) */
+.cta.mid{justify-content:center;margin-top:36px}
+.svc6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.s6{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.s6:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(11,20,51,.1)}
+.s6 .hi{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(140deg,var(--a),var(--b))}
+.s6 .hi svg{width:28px;height:28px}
+.s6 h3{font-size:20px}
+.s6 p{color:var(--mut);font-size:15px;margin-top:6px}
+.s6 .go{display:inline-block;margin-top:10px;color:var(--link);font-weight:700;font-size:15px}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
+.fit>div{padding:26px;border-radius:18px;border:1px solid var(--line);background:var(--bg)}
+.fit .fy{border-top:4px solid #1f9d6b}
+.fit .fn{border-top:4px solid var(--red)}
+.fit h3{font-size:21px}
+.fit ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.fit li{display:flex;gap:12px;align-items:flex-start}
+.fit li svg{flex:none;width:20px;height:20px;margin-top:3px}
+@media(max-width:960px){.svc6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.svc6,.fit{grid-template-columns:minmax(0,1fr)}}
