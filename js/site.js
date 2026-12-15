@@ -29,7 +29,7 @@ document.querySelectorAll(".pz").forEach(pz=>{const id=pz.dataset.id,ps=[...pz.q
     const li=x=>`<li>${PTICK}<span>${esc(x)}</span></li>`,mo=(MORE[id]||[]).concat(ALWAYS);
     if(mo.length)p.insertAdjacentHTML("beforeend",`<p class="pzl">Also included:</p><ul>${mo.map(li).join("")}</ul>`);
     if(FREE.length)p.insertAdjacentHTML("beforeend",`<p class="pzl pzfl"><span>Free</span> with this package:</p><ul class="pzfree">${FREE.map(li).join("")}</ul>`);
-    p.insertAdjacentHTML("beforeend",`<button class="add" type="button" data-id="${id}" data-k="${k}" aria-pressed="false">+ Add ${SZ[k]} to my list</button>`);
+    p.insertAdjacentHTML("beforeend",`<div class="pzb"><a class="btn buy" href="pay.html?s=${id}&k=${k}">Buy now</a><button class="add" type="button" data-id="${id}" data-k="${k}" aria-pressed="false">+ Add ${SZ[k]} to my list</button></div>`);
     g.appendChild(p)});
   pz.querySelectorAll(":scope>.add,:scope>.pzt").forEach(e=>e.remove())});
 
