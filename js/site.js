@@ -147,20 +147,26 @@ if(tabs.length){
   window.addEventListener("hashchange",fromHash);fromHash();
 }
 
-/* sample website designs: filter by kind of business, and open a design in a full-screen viewer (computer or phone width) */
+/* sample website designs: scrolling filter buttons, "show all", and a pop-up that shows the full design (computer or phone width) */
 (function(){
 const boxes=document.querySelectorAll(".dgw");if(!boxes.length)return;
-boxes.forEach(w=>w.querySelector(".dgf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  w.querySelectorAll(".dgf button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  w.querySelectorAll(".dg").forEach(c=>{c.hidden=!!b.dataset.c&&c.dataset.c!==b.dataset.c})}));
+boxes.forEach(w=>{const f=w.querySelector(".dgf"),cards=[...w.querySelectorAll(".dg")],more=w.querySelector(".dgmore"),mx=+w.dataset.max||99,arr=[...w.querySelectorAll(".dga")];
+  let cat="",all=false;
+  const show=()=>{let n=0;cards.forEach(c=>{const ok=!cat||c.dataset.c===cat;n+=ok;c.hidden=!ok||(!cat&&!all&&n>mx)});more.hidden=!!cat||all||cards.length<=mx};
+  const arrows=()=>{const over=f.scrollWidth>f.clientWidth+4;arr[0].hidden=!over||f.scrollLeft<4;arr[1].hidden=!over||f.scrollLeft+f.clientWidth>f.scrollWidth-4};
+  f.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));show();b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})});
+  more.addEventListener("click",()=>{all=true;show()});
+  arr.forEach(a=>a.addEventListener("click",()=>f.scrollBy({left:+a.dataset.dir*Math.max(220,f.clientWidth*.6),behavior:"smooth"})));
+  f.addEventListener("scroll",arrows,{passive:true});window.addEventListener("resize",arrows);show();arrows();setTimeout(arrows,600)});
 let m=null,last=null;
 const close=()=>{if(!m||m.hidden)return;m.hidden=true;m.querySelector("iframe").src="about:blank";document.documentElement.style.overflow="";if(last)last.focus()};
 const view=ph=>{m.classList.toggle("ph",ph);m.querySelectorAll(".dgm-v button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="m")===ph))};
-const open=a=>{if(!m){m=document.createElement("div");m.className="dgm";m.hidden=true;m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
-    m.innerHTML='<div class="dgm-b"><b></b><div class="dgm-v" role="group" aria-label="Screen size"><button type="button" data-v="d">Computer</button><button type="button" data-v="m">Phone</button></div><a class="btn dgm-w">I want a website like this</a><a class="dgm-o" target="_blank" rel="noopener">Open in a new tab</a><button type="button" class="dgm-x" aria-label="Close the design">&times;</button></div><div class="dgm-f"><iframe title="Sample website design"></iframe></div>';
+const open=a=>{if(!m){m=document.createElement("div");m.className="dgm";m.hidden=true;
+    m.innerHTML='<div class="dgm-c" role="dialog" aria-modal="true"><button type="button" class="dgm-x" aria-label="Close the design">&times;</button><div class="dgm-f"><iframe title="Sample website design"></iframe></div><div class="dgm-b"><div class="dgm-i"><em></em><b></b><span></span></div><div class="dgm-a"><div class="dgm-v" role="group" aria-label="Screen size"><button type="button" data-v="d">Computer</button><button type="button" data-v="m">Phone</button></div><a class="dgm-o" target="_blank" rel="noopener">Open in a new tab</a><a class="btn dgm-w">I want a website like this</a></div></div></div>';
     document.body.appendChild(m);
-    m.addEventListener("click",e=>{const v=e.target.closest(".dgm-v button");if(v){view(v.dataset.v==="m");return}if(e.target.closest(".dgm-x,.dgm-w"))close()})}
-  last=a;m.querySelector("b").textContent=a.dataset.name+" (sample design)";m.setAttribute("aria-label",a.dataset.name+" sample design");
+    m.addEventListener("click",e=>{const v=e.target.closest(".dgm-v button");if(v){view(v.dataset.v==="m");return}if(e.target===m||e.target.closest(".dgm-x,.dgm-w"))close()})}
+  last=a;m.querySelector(".dgm-i em").textContent=a.dataset.c;m.querySelector(".dgm-i b").textContent=a.dataset.name;m.querySelector(".dgm-i span").textContent=a.dataset.d+" Sample design: the business is made up.";
+  m.querySelector(".dgm-c").setAttribute("aria-label",a.dataset.name+" sample website design");
   m.querySelector(".dgm-w").href="services.html#s"+a.dataset.svc;m.querySelector(".dgm-o").href=a.href;
   view(false);m.querySelector("iframe").src=a.getAttribute("href");m.hidden=false;document.documentElement.style.overflow="hidden";m.querySelector(".dgm-x").focus()};
 document.addEventListener("click",e=>{const a=e.target.closest("a.dg");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();open(a)});

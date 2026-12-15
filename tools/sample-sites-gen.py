@@ -30,7 +30,7 @@ nav .btn{padding:10px 20px;font-size:14.5px}
 .kick{display:inline-block;font:700 13px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--ac2);margin-bottom:18px}
 .hero h1{font-size:clamp(38px,5.6vw,72px)}.hero p{font-size:18.5px;margin:22px 0 30px;max-width:520px;opacity:.82}
 .acts{display:flex;gap:12px;flex-wrap:wrap}
-.h-split .w{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:44px;padding-bottom:80px}
+.h-split .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-top:44px;padding-bottom:80px}
 .h-center{text-align:center;padding:64px 0 0}.h-center p{margin-left:auto;margin-right:auto}.h-center .acts{justify-content:center}.h-center .vis{margin:54px auto 0;max-width:980px}
 .h-dark{background:var(--dk);color:var(--dki)}.h-dark .hero .w{padding-bottom:96px}.h-dark .btn.o{color:var(--dki)}.h-dark .kick{color:var(--ac)}
 .h-full{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on)}.h-full .kick{color:inherit;opacity:.85}.h-full .btn{background:var(--on);color:var(--ac);border-color:var(--on)}.h-full .btn.o{background:transparent;color:var(--on)}.h-full .logo i{background:var(--on);color:var(--ac)}.h-full nav .btn{background:var(--on);color:var(--ac)}
@@ -58,9 +58,29 @@ nav .btn{padding:10px 20px;font-size:14.5px}
 .split ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:14px}.split li{display:flex;gap:12px;font-weight:600}.split li svg{width:22px;height:22px;color:var(--ac);flex:none;margin-top:2px}
 .band{background:var(--dk);color:var(--dki);text-align:center}.band h2{margin:0 auto}.band .lead{margin-left:auto;margin-right:auto}.band .acts{justify-content:center;margin-top:30px}.band .btn.o{color:var(--dki)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}.steps div{counter-increment:s;border-top:3px solid var(--ac);padding-top:20px}.steps div::before{content:"0" counter(s);font:var(--hw) 40px/1 var(--fh);color:var(--ac);display:block;margin-bottom:12px}.steps h3{font-size:21px;margin-bottom:6px}.steps p{opacity:.75;font-size:15.5px}
-footer{padding:54px 0 30px;font-size:15px}footer .w{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}footer h4{font:700 14px var(--fb);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;opacity:.6}footer p,footer li{opacity:.75}footer ul{list-style:none;padding:0;display:grid;gap:6px}
+footer{padding:54px 0 30px;font-size:15px}footer .w{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}footer li,footer p{overflow-wrap:anywhere}footer h4{font:700 14px var(--fb);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;opacity:.6}footer p,footer li{opacity:.75}footer ul{list-style:none;padding:0;display:grid;gap:6px}
 footer .cp{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:13.5px;opacity:.6}
-@media(max-width:860px){nav ul{display:none}nav .btn{margin-left:auto}.h-split .w,.split .w{grid-template-columns:1fr;gap:36px}.grid,.steps{grid-template-columns:1fr 1fr}.strip .w{grid-template-columns:1fr 1fr}.h-center .vis{grid-template-columns:repeat(2,minmax(0,1fr))}.h-center .vis .t:nth-child(n+3){display:none}footer .w{grid-template-columns:1fr 1fr}.sec{padding:60px 0}.split .pic b{right:12px}.vis .c2{right:0}}
+.h-split .w>*{min-width:0}.vis.app{aspect-ratio:auto}.ui{overflow:hidden}.ui .row{min-width:0}.ui .row b{white-space:nowrap}.ui .bigv small{display:block;margin:8px 0 0}.ui{background:var(--card);color:var(--ink);border-radius:var(--r);box-shadow:0 30px 70px rgba(0,0,0,.24);padding:24px;display:grid;gap:16px;text-align:left}
+.ui .top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14.5px}.ui .top span{font-weight:600;font-size:12.5px;background:var(--soft);color:var(--ac);padding:5px 10px;border-radius:999px}
+.ui .bigv{font:var(--hw) 46px/1 var(--fh);letter-spacing:var(--ls)}.ui .bigv small{font:700 14px var(--fb);color:var(--ac2);margin-left:10px;letter-spacing:0}
+.ui .ch{width:100%;height:120px;display:block}.ui .rows{display:grid;gap:10px}
+.ui .row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:var(--r2);background:var(--soft);font-weight:600;font-size:14.5px}.ui .row i{width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;flex:none}.ui .row i svg{width:17px;height:17px}.ui .row b{margin-left:auto}
+.mos{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:14px}.mos>div{border-radius:var(--r);display:grid;place-items:center;color:var(--tc);background:linear-gradient(150deg,var(--t1),var(--t2));overflow:hidden}
+.mos>div svg{width:76px;height:76px;stroke-width:1.1}.mos>div:nth-child(1){grid-row:span 2}.mos>div:nth-child(1) svg{width:120px;height:120px}
+.mos>div:nth-child(2){background:var(--ac);color:var(--on);place-items:end start;padding:20px;text-align:left}.mos .n{font:var(--hw) 44px/1 var(--fh);letter-spacing:var(--ls)}.mos .n small{display:block;font:600 14px/1.3 var(--fb);margin-top:8px;letter-spacing:0;opacity:.9}
+.mos>div:nth-child(3){background:linear-gradient(150deg,var(--t2),var(--t3))}.mos>div:nth-child(4){grid-column:span 2;grid-auto-flow:column;justify-content:start;gap:16px;padding:0 26px;background:var(--dk);color:var(--dki);font-weight:700;font-size:17px;text-align:left;grid-row:auto;height:110px}.mos>div:nth-child(4) svg{width:40px;height:40px;color:var(--ac)}
+.h-dark .mos>div:nth-child(4){background:var(--card);color:var(--ink)}
+.h-big{text-align:center;padding:60px 0 0}.h-big h1{font-size:clamp(44px,8.4vw,116px);text-transform:var(--tt)}.h-big p{margin-left:auto;margin-right:auto}.h-big .acts{justify-content:center}
+.panel{margin-top:54px;border-radius:var(--r) var(--r) 0 0;background:var(--dk);color:var(--dki);display:flex;align-items:end;padding:44px 30px 0;gap:18px}
+.panel div{background:rgba(127,127,127,.22);border-radius:var(--r) var(--r) 0 0;padding:26px 16px 30px;flex:1;display:grid;gap:10px;justify-items:center;font-weight:700;font-size:16px}.panel div:nth-child(2){padding-bottom:84px;background:var(--card);color:var(--ink)}.panel svg{width:56px;height:56px;stroke-width:1.2}
+.stats{background:var(--ac);color:var(--on);padding:56px 0}.stats .w{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}.stats b{display:block;font:var(--hw) clamp(34px,4.4vw,54px)/1 var(--fh);letter-spacing:var(--ls)}.stats span{display:block;margin-top:8px;font-weight:600;opacity:.9}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}.pl{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:30px 26px;display:flex;flex-direction:column;gap:14px}
+.pl.hot{background:var(--dk);color:var(--dki);border-color:var(--dk);transform:translateY(-10px);box-shadow:0 24px 50px rgba(0,0,0,.18)}.pl h3{font-size:22px}.pl .pr{font:var(--hw) 46px/1 var(--fh);letter-spacing:var(--ls)}.pl .pr small{font:600 15px var(--fb);opacity:.65;letter-spacing:0}
+.pl ul{list-style:none;padding:0;display:grid;gap:10px;margin:6px 0 10px}.pl li{display:flex;gap:10px;font-size:15.5px}.pl li svg{width:20px;height:20px;color:var(--ac);flex:none;margin-top:2px}.pl .btn{margin-top:auto;justify-content:center}.pl:not(.hot) .btn{background:transparent;color:var(--ink);border-color:var(--ink)}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}.faq details{border:1.5px solid var(--line);border-radius:var(--r2);padding:18px 20px;background:var(--card)}.faq summary{font-weight:700;font-size:17px;cursor:pointer}.faq p{margin-top:10px;opacity:.78}
+@media(max-width:860px){.plans,.faq{grid-template-columns:1fr}.pl.hot{transform:none}.stats .w{grid-template-columns:1fr 1fr}.panel{padding:26px 14px 0;gap:10px}.panel div{font-size:14px;padding:18px 8px 22px}.panel svg{width:38px;height:38px}}
+@media(max-width:560px){.mos{grid-auto-rows:120px}.ui .bigv{font-size:38px}.h-big h1{font-size:44px}}
+@media(max-width:860px){nav ul{display:none}nav .btn{margin-left:auto}.h-split .w,.split .w{grid-template-columns:1fr;gap:36px}.grid,.steps{grid-template-columns:1fr 1fr}.strip .w{grid-template-columns:1fr 1fr}.h-center .vis{grid-template-columns:repeat(2,minmax(0,1fr))}.h-center .vis .t:nth-child(n+3){display:none}footer .w{grid-template-columns:repeat(2,minmax(0,1fr))}.sec{padding:60px 0}.split .pic b{right:12px}.vis .c2{right:0}}
 @media(max-width:560px){.w{padding:0 18px}.grid,.steps,.g-list{grid-template-columns:1fr}.hero p{font-size:17px}.btn{padding:13px 20px}.logo{font-size:21px}.cd .art{aspect-ratio:1/.6}}
 '''
 def page(s):
@@ -69,11 +89,22 @@ def page(s):
     nav=f'''<nav><div class="w"><a class="logo" href="#top"><i>{ic(s['logo'],2)}</i>{E(s['name'])}</a><ul>{''.join(f'<li><a href="#s{i%3+1}">{E(x)}</a></li>' for i,x in enumerate(s['nav']))}</ul><a class="btn" href="#cta">{E(s['navcta'])}</a></div></nav>'''
     h=s['hero'];acts=f'''<div class="acts"><a class="btn" href="#cta">{E(s['cta'])} {ic('arrow-right',2)}</a><a class="btn o" href="#s1">{E(s['cta2'])}</a></div>'''
     txt=f'''<span class="kick">{E(s['kick'])}</span><h1>{s['h1']}</h1><p>{E(s['sub'])}</p>{acts}'''
+    def chart(vals):
+        mx=max(vals);n=len(vals);pts=[(i*300/(n-1),100-v/mx*88) for i,v in enumerate(vals)]
+        d='M'+' L'.join(f'{x:.0f},{y:.0f}' for x,y in pts)
+        return f'<svg class="ch" viewBox="0 0 300 104" preserveAspectRatio="none" aria-hidden="true"><path d="{d} L300,104 L0,104 Z" fill="var(--ac)" opacity=".14"/><path d="{d}" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'
     if h=='center': hero=f'''<header class="hero h-center"><div class="w">{txt}<div class="vis">{''.join(f'<div class="t">{ic(x)}</div>' for x in s['tiles'])}</div></div></header>'''
+    elif h=='big': hero=f'''<header class="hero h-big"><div class="w">{txt}<div class="panel">{''.join(f'<div>{ic(a)}<span>{E(b)}</span></div>' for a,b in s['panel'])}</div></div></header>'''
     else:
-        c1,c2=s['chips'];vis=f'''<div class="vis"><div class="big">{ic(s['art'])}</div><div class="c1"><i>{ic(c1[0],2)}</i><span>{E(c1[1])}<small>{E(c1[2])}</small></span></div><div class="c2"><i>{ic(c2[0],2)}</i><span>{E(c2[1])}<small>{E(c2[2])}</small></span></div></div>'''
+        if 'ui' in s:
+            u=s['ui'];vis=f'''<div class="vis app"><div class="ui"><div class="top">{E(u[0])}<span>{E(u[1])}</span></div><div class="bigv">{E(u[2])}<small>{E(u[3])}</small></div>{chart(u[4])}<div class="rows">{''.join(f'<div class="row"><i>{ic(a,2)}</i>{E(b)}<b>{E(c)}</b></div>' for a,b,c in u[5])}</div></div></div>'''
+        elif 'mos' in s:
+            m=s['mos'];vis=f'''<div class="mos"><div>{ic(m[0])}</div><div><span class="n">{E(m[1][0])}<small>{E(m[1][1])}</small></span></div><div>{ic(m[2])}</div><div>{ic(m[3][0])}<span>{E(m[3][1])}</span></div></div>'''
+        else:
+            c1,c2=s['chips'];vis=f'''<div class="vis"><div class="big">{ic(s['art'])}</div><div class="c1"><i>{ic(c1[0],2)}</i><span>{E(c1[1])}<small>{E(c1[2])}</small></span></div><div class="c2"><i>{ic(c2[0],2)}</i><span>{E(c2[1])}<small>{E(c2[2])}</small></span></div></div>'''
         hero=f'''<header class="hero h-split"><div class="w"><div>{txt}</div>{vis}</div></header>'''
     top=nav+hero
+    if s.get('skin') in('dark','full') or h in('dark','full'): h=s.get('skin',h)
     if h in('dark','full'): top=f'<div class="h-{h}">{top}</div>'
     strip=f'''<div class="strip"><div class="w">{''.join(f'<div>{ic(a,1.8)}<span>{E(b)}</span></div>' for a,b in s['strip'])}</div></div>'''
     cards=''.join(f'''<article class="cd"><div class="art">{ic(a)}</div><div class="bd"><h3>{E(b)}</h3><p>{E(c)}</p><div class="ft"><span>{E(d)}</span><span>{E(s['cardcta'])} →</span></div></div></article>''' for a,b,c,d in s['cards'])
@@ -82,11 +113,18 @@ def page(s):
     st=f'''<section class="sec" id="s3"><div class="w"><div class="head"><div><span class="kick">{E(s['sk'])}</span><h2>{E(s['sh'])}</h2></div></div><div class="steps">{''.join(f'<div><h3>{E(x)}</h3><p>{E(y)}</p></div>' for x,y in s['steps'])}</div></div></section>'''
     b=s['band'];bd=f'''<section class="sec band" id="cta"><div class="w"><h2>{E(b[0])}</h2><p class="lead">{E(b[1])}</p><div class="acts"><a class="btn" href="#top">{E(b[2])}</a><a class="btn o" href="#top">{E(b[3])}</a></div></div></section>'''
     f=s['foot'];ft=f'''<footer><div class="w"><div><a class="logo" href="#top"><i>{ic(s['logo'],2)}</i>{E(s['name'])}</a><p style="margin-top:12px;max-width:300px">{E(f[0])}</p></div>{''.join(f'<div><h4>{E(hh)}</h4><ul>{"".join(f"<li>{E(x)}</li>" for x in xs)}</ul></div>' for hh,xs in f[1])}<p class="cp">Sample design by Compugenius Digital. {E(s['name'])} is a made-up business used to show a website layout.</p></div></footer>'''
-    order=[strip,g,ab,st] if s.get('order')!='b' else [g,strip,st,ab]
+    stats=f'''<section class="stats"><div class="w">{''.join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a,b in s.get('stats',[]))}</div></section>'''
+    pl=s.get('plans');plans=''
+    if pl: plans=f'''<section class="sec"><div class="w"><div class="head"><div><span class="kick">{E(pl[0])}</span><h2>{E(pl[1])}</h2></div></div><div class="plans">{''.join(f'''<div class="pl{' hot' if i==1 else ''}"><h3>{E(a)}</h3><div class="pr">{E(b)} <small>{E(c)}</small></div><ul>{''.join(f'<li>{ic("check",2.4)}{E(x)}</li>' for x in d)}</ul><a class="btn" href="#cta">{E(pl[3])}</a></div>''' for i,(a,b,c,d) in enumerate(pl[2]))}</div></div></section>'''
+    fq=s.get('faq');faq=''
+    if fq: faq=f'''<section class="sec"><div class="w"><div class="head"><div><span class="kick">Questions</span><h2>{E(fq[0])}</h2></div></div><div class="faq">{''.join(f'<details{" open" if i<2 else ""}><summary>{E(q)}</summary><p>{E(a)}</p></details>' for i,(q,a) in enumerate(fq[1]))}</div></div></section>'''
+    parts=dict(strip=strip,grid=g,about=ab,steps=st,stats=stats,plans=plans,faq=faq)
+    order=[parts[k] for k in s.get('secs',['grid','strip','steps','about'] if s.get('order')=='b' else ['strip','grid','about','steps'])]
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>{E(s['name'])}: sample {E(s['kind'])} design | Compugenius Digital</title><style>{fonts}:root{{{v}}}{CSS}</style></head><body id="top"><script>if(/[?&]shot/.test(location.search)||window.top!==window)document.documentElement.className="shot"</script><div class="demo"><span>Sample design by Compugenius Digital. The business name and details are made up.</span><a href="../services.html#s{s['svc']}" target="_top">Get a website like this</a></div>{top}{''.join(order)}{bd}{ft}</body></html>'''
 def T(fh,fb,hw,ls,bg,ink,ac,ac2,on,soft,card,line,dk,dki,t1,t2,t3,tc,r,r2,rb):
     return dict(fh=f'"{fh}"',fb=f'"{fb}"',hw=hw,ls=ls,bg=bg,ink=ink,ac=ac,ac2=ac2,on=on,soft=soft,card=card,line=line,dk=dk,dki=dki,t1=t1,t2=t2,t3=t3,tc=tc,r=r,r2=r2,rb=rb)
 exec(open(os.path.join(os.path.dirname(__file__),'data.py')).read())
+exec(open(os.path.join(os.path.dirname(__file__),'data2.py')).read())
 meta=[]
 for s in S:
     open(f"{OUT}/samples/{s['slug']}.html",'w',encoding='utf-8').write(page(s))
