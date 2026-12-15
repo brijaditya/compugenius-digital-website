@@ -34,7 +34,14 @@ $names = json_decode($a[1], true); $tiers = json_decode($b[1], true);
 $id = field('s', 6); $k = (int)field('k', 1); $SZ = ['Small', 'Medium', 'Large'];
 if (!isset($names[$id], $tiers[$id]) || $k < 0 || $k > 2 || !isset($tiers[$id][$k])) out(['ok' => false, 'error' => 'That package was not found.'], 400);
 $price = (int)$tiers[$id][$k]; $unit = (string)$tiers[$id][3];
-$item = $names[$id] . ' (' . $SZ[$k] . ' package' . ($unit === 'a month' ? ', first month' : '') . ')';
+/* two ways to pay a package that is not monthly:
+   full = the price shown, paid now.  half = the price plus 20%, rounded up to the next $10, paid in two equal parts
+   (half now, half before we deliver). Monthly services are always paid in full for the month. */
+$canSplit = $unit !== 'a month';
+$plan = ($canSplit && field('plan', 8) === 'half') ? 'half' : 'full';
+$splitTotal = (int)(ceil($price * 1.2 / 10) * 10);
+$charge = $plan === 'half' ? (int)($splitTotal / 2) : $price;
+$item = $names[$id] . ' (' . $SZ[$k] . ' package' . ($unit === 'a month' ? ', first month' : '') . ($plan === 'half' ? ', first half of $' . $splitTotal : '') . ')';
 
 $first = field('first', 60); $last = field('last', 60); $email = field('email', 120); $phone = field('phone', 40); $biz = field('biz', 160);
 if ($first === '' || $last === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) out(['ok' => false, 'error' => 'Please add your first name, last name and a valid email address.'], 400);
@@ -43,10 +50,10 @@ if ($first === '' || $last === '' || !filter_var($email, FILTER_VALIDATE_EMAIL))
 $href = ''; $manual = false; $note = '';
 $cfgFile = __DIR__ . '/../clover-config.php';
 $cfg = is_file($cfgFile) ? include $cfgFile : null;
-if (is_array($cfg) && !empty($cfg['merchant_id']) && !empty($cfg['private_key']) && function_exists('curl_init')) {
+if (is_array($cfg) && !empty($cfg['merchant_id']) && !empty($cfg['private_key']) && strpos($cfg['private_key'], 'PASTE') === false && function_exists('curl_init')) {
   $body = json_encode([
     'customer' => ['email' => $email, 'firstName' => $first, 'lastName' => $last] + ($phone !== '' ? ['phoneNumber' => $phone] : []),
-    'shoppingCart' => ['lineItems' => [['name' => mb_substr($item, 0, 127), 'unitQty' => 1, 'price' => $price * 100]]],
+    'shoppingCart' => ['lineItems' => [['name' => mb_substr($item, 0, 127), 'unitQty' => 1, 'price' => $charge * 100]]],
     'redirectUrls' => ['success' => $SET['site'] . '/payment-success.html', 'failure' => $SET['site'] . '/payment-failed.html', 'cancel' => $SET['site'] . '/payment-cancelled.html'],
   ]);
   $ch = curl_init($SET['clover_api']);
@@ -61,9 +68,11 @@ if ($href === '') { $href = $SET['manual_link']; $manual = true; }
 
 /* tell our team that someone pressed Buy now. This is NOT proof of payment: Clover sends its own email when the money arrives. */
 $text = "Someone pressed Buy now on the website. This is not proof of payment. Wait for Clover's payment email.\n\n"
-  . "Package: $item\nPrice: \$$price $unit\n\nName: $first $last\nEmail: $email\n" . ($phone !== '' ? "Mobile: $phone\n" : '') . ($biz !== '' ? "Business: $biz\n" : '')
+  . "Package: $item\nPrice shown on the website: \$$price $unit\n"
+  . ($plan === 'half' ? "Chosen: pay in two parts, total \$$splitTotal. Paying now: \$$charge. Still to pay before delivery: \$" . ($splitTotal - $charge) . "\n" : "Chosen: pay in full. Paying now: \$$charge\n")
+  . "\nName: $first $last\nEmail: $email\n" . ($phone !== '' ? "Mobile: $phone\n" : '') . ($biz !== '' ? "Business: $biz\n" : '')
   . "\nPayment page: " . ($manual ? 'the "Pay any amount" link (buyer types the amount)' : 'Clover page for the exact amount') . "\n" . ($note !== '' ? "\nNote: $note\n" : '');
 $headers = "From: Compugenius Digital <info@compugeniusdigital.com>\r\nReply-To: $email\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8";
-foreach (array_merge([$SET['team_email']], $SET['copy_to']) as $to) cg_mail($to, "Buy now: $item, \$$price ($first $last)", $text, $headers);
+foreach (array_merge([$SET['team_email']], $SET['copy_to']) as $to) cg_mail($to, "Buy now: $item, paying \$$charge ($first $last)", $text, $headers);
 
-out(['ok' => true, 'href' => $href] + ($manual ? ['manual' => true] : []));
+out(['ok' => true, 'href' => $href, 'charge' => $charge] + ($manual ? ['manual' => true] : []));
