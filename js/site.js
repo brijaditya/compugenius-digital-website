@@ -17,6 +17,20 @@ const TR=window.CG_TIERS||{},SZ=["Small","Medium","Large"];
 const NM=id=>{const t=TR[id],k=tz[id];return SV[id]+(t&&t[k]?` (${SZ[k]}, $${t[k]} ${t[3]})`:"")};
 const setTab=(pz,k)=>{pz.querySelectorAll(".pzt button").forEach((b,i)=>{b.setAttribute("aria-selected",i===k);b.tabIndex=i===k?0:-1});pz.querySelectorAll(".pzp").forEach((p,i)=>{p.hidden=i!==k})};
 const tabOf=pz=>Math.max(0,[...pz.querySelectorAll(".pzt button")].findIndex(b=>b.getAttribute("aria-selected")==="true"));
+/* packages side by side: each open service shows Small, Medium and Large as three cards, each with its own Add button.
+   The Small card also lists the free checks (window.CG_FREE in data.js). */
+const FREE=window.CG_FREE||[];
+const PTICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+document.querySelectorAll(".pz").forEach(pz=>{const id=pz.dataset.id,ps=[...pz.querySelectorAll(".pzp")];if(ps.length!==3)return;
+  const g=document.createElement("div");g.className="pzg";pz.insertBefore(g,ps[0]);
+  ps.forEach((p,k)=>{p.hidden=false;p.setAttribute("role","group");if(k===1)p.classList.add("rec");
+    p.insertAdjacentHTML("afterbegin",(k===1?'<span class="pztag">Recommended</span>':"")+`<h5 class="pzh">${SZ[k]}</h5>`);
+    const pr=p.querySelector(".pzc");if(pr)pr.insertAdjacentHTML("afterend",'<p class="pzl">What you get:</p>');
+    if(k===0&&FREE.length)p.insertAdjacentHTML("beforeend",`<p class="pzl pzfl"><span>Free</span> with this package:</p><ul class="pzfree">${FREE.map(f=>`<li>${PTICK}<span>${esc(f)}</span></li>`).join("")}</ul>`);
+    if(k>0&&FREE.length){const u=p.querySelector("ul");if(u)u.insertAdjacentHTML("beforeend",`<li>${PTICK}<span>All ${FREE.length} free checks</span></li>`)}
+    p.insertAdjacentHTML("beforeend",`<button class="add" type="button" data-id="${id}" data-k="${k}" aria-pressed="false">+ Add ${SZ[k]} to my list</button>`);
+    g.appendChild(p)});
+  pz.querySelectorAll(":scope>.add,:scope>.pzt").forEach(e=>e.remove())});
 
 /* my list: a small card slides in from the right when something is added, and a side panel shows the whole list.
    Not used on the booking page, which already shows the list. */
@@ -56,17 +70,20 @@ if(!onBook){
 }
 const paint=()=>{
   if(!onBook){const n=quote.length+pkgs.length;$("fab").hidden=!n;$("fab-n").textContent=n;$("dr-c").textContent=n?items(n):"";$("dr-f").hidden=!n;
-    $("dr-b").innerHTML=n?(pkgs.length?`<h3>Packages</h3><ul>${pkgs.map(p=>`<li><span>${esc(p)}</span><button type="button" data-rmp="${esc(p)}" aria-label="Remove ${esc(p)}">&times;</button></li>`).join("")}</ul>`:"")+(quote.length?`<h3>Services</h3><ol>${quote.map(id=>`<li><span>${esc(NM(id))}</span><button type="button" data-rm="${id}" aria-label="Remove ${esc(NM(id))}">&times;</button></li>`).join("")}</ol>`:""):`<div class="none"><b>Your list is empty.</b><p>Open any service, pick Small, Medium or Large and press "Add". It will show here.</p><a class="btn" href="services.html">See all services</a></div>`}
+    $("dr-b").innerHTML=n?(pkgs.length?`<h3>Packages</h3><ul>${pkgs.map(p=>`<li><span>${esc(p)}</span><button type="button" data-rmp="${esc(p)}" aria-label="Remove ${esc(p)}">&times;</button></li>`).join("")}</ul>`:"")+(quote.length?`<h3>Services</h3><ol>${quote.map(id=>`<li><span>${esc(NM(id))}</span><button type="button" data-rm="${id}" aria-label="Remove ${esc(NM(id))}">&times;</button></li>`).join("")}</ol>`:""):`<div class="none"><b>Your list is empty.</b><p>Open any service and press "Add" under Small, Medium or Large. It will show here.</p><a class="btn" href="services.html">See all services</a></div>`}
   if($("qbtn")){const n=quote.length+pkgs.length;$("qbtn").textContent=n?`My list (${n})`:"Book a free call";$("qbtn").href="book.html"}
-  document.querySelectorAll(".add").forEach(b=>{const id=+b.dataset.id,on=quote.includes(id),pz=b.closest(".pz");b.setAttribute("aria-pressed",on);
-    b.textContent=pz?(on?`${SZ[tabOf(pz)]} added to my list`:`+ Add ${SZ[tabOf(pz)]} to my list`):(on?"Added to my list":"+ Add to my list")});
+  document.querySelectorAll(".add").forEach(b=>{const id=+b.dataset.id,k=b.dataset.k,on=quote.includes(id)&&(k==null||(tz[id]||0)===+k);b.setAttribute("aria-pressed",on);
+    if(k!=null){const c=b.closest(".pzp");if(c)c.classList.toggle("on",on)}
+    b.textContent=k!=null?(on?`${SZ[k]} added to my list`:`+ Add ${SZ[k]} to my list`):(on?"Added to my list":"+ Add to my list")});
   document.querySelectorAll(".tier .btn[data-lbl]").forEach(b=>{const on=pkgs.includes(b.dataset.lbl);b.classList.toggle("done",on);b.textContent=on?`${b.dataset.name} added to quote`:`Add ${b.dataset.name} to my quote`});
   if($("qlist"))$("qlist").innerHTML=(pkgs.length?`<p style="margin-top:8px;color:#e6eaff">Packages: ${pkgs.map(esc).join(", ")}</p>`:"")+(quote.length?`<ol>${quote.map(id=>`<li>${esc(NM(id))}<button type="button" class="lnk" data-rm="${id}" aria-label="Remove ${esc(NM(id))}">remove</button></li>`).join("")}</ol><button type="button" class="lnk" id="clr" style="margin:8px 0 0">clear all</button>`:"");
   if($("qempty")){$("qempty").hidden=!!(pkgs.length||quote.length)}else if($("qlist"))$("qlist").parentNode.hidden=!(pkgs.length||quote.length);
 };
 document.addEventListener("click",e=>{
   const a=e.target.closest(".add");
-  if(a){const id=+a.dataset.id,on=!quote.includes(id),pz=a.closest(".pz"),nm=on?null:NM(id);if(on){quote=[...quote,id];if(pz)tz[id]=tabOf(pz)}else{quote=quote.filter(x=>x!==id);delete tz[id]}save();paint();peek(nm||NM(id),on);return}
+  if(a){const id=+a.dataset.id,k=a.dataset.k,had=quote.includes(id),same=had&&(k==null||(tz[id]||0)===+k),nm=same?NM(id):null;
+    if(same){quote=quote.filter(x=>x!==id);delete tz[id]}else{if(!had)quote=[...quote,id];if(k!=null)tz[id]=+k}
+    save();paint();peek(nm||NM(id),!same);return}
   const tb=e.target.closest(".pzt button");
   if(tb){const pz=tb.closest(".pz"),id=+pz.dataset.id,k=[...tb.parentNode.children].indexOf(tb);setTab(pz,k);if(quote.includes(id)){tz[id]=k;save()}paint();return}
   const t=e.target.closest(".tier .btn[data-lbl]");
