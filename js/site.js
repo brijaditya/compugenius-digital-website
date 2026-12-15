@@ -153,3 +153,10 @@ document.querySelectorAll(".ytf").forEach(box=>{const b=box.querySelector(".play
     f.src="https://www.youtube-nocookie.com/embed/"+box.dataset.yt+"?autoplay=1&rel=0&playsinline=1";
     f.title=box.dataset.title||"Video";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
     box.replaceChildren(f)},{once:true})});
+
+// Live chat box (tawk.to). Loads after the page is ready, so it does not slow the page.
+// On phones it sits at the bottom left, because the "My list" button is at the bottom right.
+window.Tawk_API=window.Tawk_API||{};window.Tawk_LoadStart=new Date();
+Tawk_API.customStyle={visibility:{desktop:{position:"br",xOffset:20,yOffset:20},mobile:{position:"bl",xOffset:12,yOffset:12}}};
+(function(){const go=()=>{const s=document.createElement("script");s.async=true;s.src="https://embed.tawk.to/6b21539ba176bc43c45d2074/1k9t2t71f";s.charset="UTF-8";s.setAttribute("crossorigin","*");document.body.appendChild(s)};
+  const later=()=>setTimeout(go,1500);if(document.readyState==="complete")later();else window.addEventListener("load",later)})();
