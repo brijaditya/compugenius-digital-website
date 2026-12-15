@@ -19,15 +19,16 @@ const setTab=(pz,k)=>{pz.querySelectorAll(".pzt button").forEach((b,i)=>{b.setAt
 const tabOf=pz=>Math.max(0,[...pz.querySelectorAll(".pzt button")].findIndex(b=>b.getAttribute("aria-selected")==="true"));
 /* packages side by side: each open service shows Small, Medium and Large as three cards, each with its own Add button.
    The Small card also lists the free checks (window.CG_FREE in data.js). */
-const FREE=window.CG_FREE||[];
+const FREE=window.CG_FREE||[],MORE=window.CG_MORE||{},ALWAYS=window.CG_ALWAYS||[];
 const PTICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 document.querySelectorAll(".pz").forEach(pz=>{const id=pz.dataset.id,ps=[...pz.querySelectorAll(".pzp")];if(ps.length!==3)return;
   const g=document.createElement("div");g.className="pzg";pz.insertBefore(g,ps[0]);
   ps.forEach((p,k)=>{p.hidden=false;p.setAttribute("role","group");if(k===1)p.classList.add("rec");
-    p.insertAdjacentHTML("afterbegin",(k===1?'<span class="pztag">Recommended</span>':"")+`<h5 class="pzh">${SZ[k]}</h5>`);
+    p.insertAdjacentHTML("afterbegin",(k===1?'<span class="pztag">Recommended</span>':"")+`<h5 class="pzh pzh${k}">${SZ[k]}</h5>`);
     const pr=p.querySelector(".pzc");if(pr)pr.insertAdjacentHTML("afterend",'<p class="pzl">What you get:</p>');
-    if(k===0&&FREE.length)p.insertAdjacentHTML("beforeend",`<p class="pzl pzfl"><span>Free</span> with this package:</p><ul class="pzfree">${FREE.map(f=>`<li>${PTICK}<span>${esc(f)}</span></li>`).join("")}</ul>`);
-    if(k>0&&FREE.length){const u=p.querySelector("ul");if(u)u.insertAdjacentHTML("beforeend",`<li>${PTICK}<span>All ${FREE.length} free checks</span></li>`)}
+    const li=x=>`<li>${PTICK}<span>${esc(x)}</span></li>`,mo=(MORE[id]||[]).concat(ALWAYS);
+    if(mo.length)p.insertAdjacentHTML("beforeend",`<p class="pzl">Also included:</p><ul>${mo.map(li).join("")}</ul>`);
+    if(FREE.length)p.insertAdjacentHTML("beforeend",`<p class="pzl pzfl"><span>Free</span> with this package:</p><ul class="pzfree">${FREE.map(li).join("")}</ul>`);
     p.insertAdjacentHTML("beforeend",`<button class="add" type="button" data-id="${id}" data-k="${k}" aria-pressed="false">+ Add ${SZ[k]} to my list</button>`);
     g.appendChild(p)});
   pz.querySelectorAll(":scope>.add,:scope>.pzt").forEach(e=>e.remove())});

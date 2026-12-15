@@ -546,4 +546,20 @@ details.sv[open]:hover{transform:none}
 .sv .pzg .add{margin-top:auto;white-space:normal;padding:8px 12px;line-height:1.25}
 .pzg .pzp.rec .add[aria-pressed=false]{background:#0b1433;color:#fff}
 @container (max-width:640px){.pzg{grid-template-columns:minmax(0,1fr);gap:22px}}
+/* package names big and in color: Small teal, Medium blue, Large red */
+.pzg .pzp{padding-top:0;overflow:visible}
+.pzg .pzh{margin:-1px -19px 0;padding:20px 12px 18px;border-radius:16px 16px 0 0;background:#0b7c81;color:#fff;font:800 30px/1 "Red Hat Display",sans-serif;letter-spacing:.06em}
+.pzg .pzh1{margin:-2px -20px 0;background:#3b4fd8}
+.pzg .pzh2{background:#e8452c}
+.pzg .pzc{margin-top:18px}
+.pzg .pzc b{font-size:44px}
+.pzg .pzp:nth-child(1) .pzc b{color:#0b7c81}
+.pzg .pzp:nth-child(2) .pzc b{color:#3b4fd8}
+.pzg .pzp:nth-child(3) .pzc b{color:#d63a22}
+.pztag{top:-14px;z-index:1;background:var(--sun);color:#0b1433;font-weight:800;box-shadow:0 4px 10px rgba(11,20,51,.18)}
+.pzg .pzp.rec{border-color:#3b4fd8}
+.pzg .pzp.rec .add[aria-pressed=false]{background:#3b4fd8;border-color:#3b4fd8}
+.pzg .pzp ul:last-of-type{margin-bottom:20px}
+.pzg .pzp ul:not(:last-of-type){margin-bottom:0}
+@media(max-width:600px){.pzg .pzh{font-size:26px}.pzg .pzc b{font-size:40px}}
 
