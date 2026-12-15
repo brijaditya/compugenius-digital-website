@@ -9,9 +9,14 @@ document.querySelectorAll(".yr").forEach(e=>e.textContent=new Date().getFullYear
 if($("menu"))$("menu").addEventListener("click",()=>{const o=$("links").classList.toggle("open");$("menu").setAttribute("aria-expanded",o)});
 
 /* quote list, kept in this browser only */
-let quote=[],pkgs=[];
-try{quote=JSON.parse(localStorage.getItem("cg-quote")||"[]").filter(id=>SV[id]);pkgs=JSON.parse(localStorage.getItem("cg-pkgs")||"[]")}catch(e){}
-const save=()=>{try{localStorage.setItem("cg-quote",JSON.stringify(quote));localStorage.setItem("cg-pkgs",JSON.stringify(pkgs))}catch(e){}};
+let quote=[],pkgs=[],tz={};
+try{quote=JSON.parse(localStorage.getItem("cg-quote")||"[]").filter(id=>SV[id]);pkgs=JSON.parse(localStorage.getItem("cg-pkgs")||"[]");tz=JSON.parse(localStorage.getItem("cg-tier")||"{}")||{}}catch(e){}
+const save=()=>{try{localStorage.setItem("cg-quote",JSON.stringify(quote));localStorage.setItem("cg-pkgs",JSON.stringify(pkgs));localStorage.setItem("cg-tier",JSON.stringify(tz))}catch(e){}};
+/* package size (Small, Medium, Large) chosen for each service, with its price */
+const TR=window.CG_TIERS||{},SZ=["Small","Medium","Large"];
+const NM=id=>{const t=TR[id],k=tz[id];return SV[id]+(t&&t[k]?` (${SZ[k]}, $${t[k]} ${t[3]})`:"")};
+const setTab=(pz,k)=>{pz.querySelectorAll(".pzt button").forEach((b,i)=>{b.setAttribute("aria-selected",i===k);b.tabIndex=i===k?0:-1});pz.querySelectorAll(".pzp").forEach((p,i)=>{p.hidden=i!==k})};
+const tabOf=pz=>Math.max(0,[...pz.querySelectorAll(".pzt button")].findIndex(b=>b.getAttribute("aria-selected")==="true"));
 
 /* my list: a small card slides in from the right when something is added, and a side panel shows the whole list.
    Not used on the booking page, which already shows the list. */
@@ -51,24 +56,27 @@ if(!onBook){
 }
 const paint=()=>{
   if(!onBook){const n=quote.length+pkgs.length;$("fab").hidden=!n;$("fab-n").textContent=n;$("dr-c").textContent=n?items(n):"";$("dr-f").hidden=!n;
-    $("dr-b").innerHTML=n?(pkgs.length?`<h3>Packages</h3><ul>${pkgs.map(p=>`<li><span>${esc(p)}</span><button type="button" data-rmp="${esc(p)}" aria-label="Remove ${esc(p)}">&times;</button></li>`).join("")}</ul>`:"")+(quote.length?`<h3>Services</h3><ol>${quote.map(id=>`<li><span>${esc(SV[id])}</span><button type="button" data-rm="${id}" aria-label="Remove ${esc(SV[id])}">&times;</button></li>`).join("")}</ol>`:""):`<div class="none"><b>Your list is empty.</b><p>Press "+ Quote" on any service and it will show here.</p><a class="btn" href="services.html">See all services</a></div>`}
+    $("dr-b").innerHTML=n?(pkgs.length?`<h3>Packages</h3><ul>${pkgs.map(p=>`<li><span>${esc(p)}</span><button type="button" data-rmp="${esc(p)}" aria-label="Remove ${esc(p)}">&times;</button></li>`).join("")}</ul>`:"")+(quote.length?`<h3>Services</h3><ol>${quote.map(id=>`<li><span>${esc(NM(id))}</span><button type="button" data-rm="${id}" aria-label="Remove ${esc(NM(id))}">&times;</button></li>`).join("")}</ol>`:""):`<div class="none"><b>Your list is empty.</b><p>Open any service, pick Small, Medium or Large and press "Add". It will show here.</p><a class="btn" href="services.html">See all services</a></div>`}
   if($("qbtn")){const n=quote.length+pkgs.length;$("qbtn").textContent=n?`My list (${n})`:"Book a free call";$("qbtn").href="book.html"}
-  document.querySelectorAll(".add").forEach(b=>{const on=quote.includes(+b.dataset.id);b.setAttribute("aria-pressed",on);b.textContent=on?"Added":"+ Quote"});
+  document.querySelectorAll(".add").forEach(b=>{const id=+b.dataset.id,on=quote.includes(id),pz=b.closest(".pz");b.setAttribute("aria-pressed",on);
+    b.textContent=pz?(on?`${SZ[tabOf(pz)]} added to my list`:`+ Add ${SZ[tabOf(pz)]} to my list`):(on?"Added to my list":"+ Add to my list")});
   document.querySelectorAll(".tier .btn[data-lbl]").forEach(b=>{const on=pkgs.includes(b.dataset.lbl);b.classList.toggle("done",on);b.textContent=on?`${b.dataset.name} added to quote`:`Add ${b.dataset.name} to my quote`});
-  if($("qlist"))$("qlist").innerHTML=(pkgs.length?`<p style="margin-top:8px;color:#e6eaff">Packages: ${pkgs.map(esc).join(", ")}</p>`:"")+(quote.length?`<ol>${quote.map(id=>`<li>${esc(SV[id])}<button type="button" class="lnk" data-rm="${id}" aria-label="Remove ${esc(SV[id])}">remove</button></li>`).join("")}</ol><button type="button" class="lnk" id="clr" style="margin:8px 0 0">clear all</button>`:"");
+  if($("qlist"))$("qlist").innerHTML=(pkgs.length?`<p style="margin-top:8px;color:#e6eaff">Packages: ${pkgs.map(esc).join(", ")}</p>`:"")+(quote.length?`<ol>${quote.map(id=>`<li>${esc(NM(id))}<button type="button" class="lnk" data-rm="${id}" aria-label="Remove ${esc(NM(id))}">remove</button></li>`).join("")}</ol><button type="button" class="lnk" id="clr" style="margin:8px 0 0">clear all</button>`:"");
   if($("qempty")){$("qempty").hidden=!!(pkgs.length||quote.length)}else if($("qlist"))$("qlist").parentNode.hidden=!(pkgs.length||quote.length);
 };
 document.addEventListener("click",e=>{
   const a=e.target.closest(".add");
-  if(a){const id=+a.dataset.id,on=!quote.includes(id);quote=on?[...quote,id]:quote.filter(x=>x!==id);save();paint();peek(SV[id]||"",on);return}
+  if(a){const id=+a.dataset.id,on=!quote.includes(id),pz=a.closest(".pz"),nm=on?null:NM(id);if(on){quote=[...quote,id];if(pz)tz[id]=tabOf(pz)}else{quote=quote.filter(x=>x!==id);delete tz[id]}save();paint();peek(nm||NM(id),on);return}
+  const tb=e.target.closest(".pzt button");
+  if(tb){const pz=tb.closest(".pz"),id=+pz.dataset.id,k=[...tb.parentNode.children].indexOf(tb);setTab(pz,k);if(quote.includes(id)){tz[id]=k;save()}paint();return}
   const t=e.target.closest(".tier .btn[data-lbl]");
   if(t){if(!pkgs.includes(t.dataset.lbl))pkgs.push(t.dataset.lbl);t.dataset.ids.split(",").forEach(s=>{if(SV[+s]&&!quote.includes(+s))quote.push(+s)});save();paint();peek(t.dataset.lbl,true,"Package added to your list");return}
   const rm=e.target.closest("[data-rm]");
   const inList=!onBook&&$("drawer").classList.contains("open");
-  if(rm){quote=quote.filter(x=>x!==+rm.dataset.rm);save();paint();if(inList)$("dr-x").focus();return}
+  if(rm){quote=quote.filter(x=>x!==+rm.dataset.rm);delete tz[rm.dataset.rm];save();paint();if(inList)$("dr-x").focus();return}
   const rp=e.target.closest("[data-rmp]");
   if(rp){pkgs=pkgs.filter(x=>x!==rp.dataset.rmp);save();paint();if(inList)$("dr-x").focus();return}
-  if(e.target.id==="clr"||e.target.closest("[data-clr]")){quote=[];pkgs=[];save();paint();if(inList)$("dr-x").focus();return}
+  if(e.target.id==="clr"||e.target.closest("[data-clr]")){quote=[];pkgs=[];tz={};save();paint();if(inList)$("dr-x").focus();return}
   if(onBook)return;
   if(e.target.closest("#peek-x")){hidePeek();return}
   if(e.target.closest("#peek-v,#fab")){openList();return}
@@ -76,21 +84,40 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#qbtn")&&quote.length+pkgs.length){e.preventDefault();openList()}
 });
 
-/* services page: search, contents highlight, jump to one service */
+/* package size tabs: arrow keys, and show the size already in the list */
+document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest(".pzt button");if(!b||!/^Arrow(Left|Right)$/.test(e.key))return;
+  const l=[...b.parentNode.children],k=(l.indexOf(b)+(e.key==="ArrowRight"?1:l.length-1))%l.length;l[k].click();l[k].focus()});
+document.querySelectorAll(".pz").forEach(pz=>{const id=+pz.dataset.id;if(quote.includes(id)&&tz[id]>0)setTab(pz,tz[id])});
+
+/* services page: one service area at a time (drop-down or contents), search across all, jump to one service */
+const openSv=()=>{const h=location.hash.slice(1);if(!/^s\d+$/.test(h))return;const el=$(h);if(!el)return;if("open" in el)el.open=true;el.scrollIntoView({block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1800)};
 if($("q")){
-  $("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
-    document.querySelectorAll(".sv").forEach(s=>{const ok=!q||s.dataset.t.includes(q);s.hidden=!ok;if(ok)n++});
-    document.querySelectorAll(".sub").forEach(g=>{g.hidden=!g.querySelector(".sv:not([hidden])")});
-    document.querySelectorAll(".osec").forEach(o=>{o.hidden=!o.querySelector(".sub:not([hidden])")});
-    $("empty").hidden=n>0});
-  const links=[...document.querySelectorAll("#toc a")];
-  if("IntersectionObserver" in window){const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle("cur",a.getAttribute("href")==="#"+en.target.id))})},{rootMargin:"-90px 0px -70% 0px"});
-    document.querySelectorAll("#catalog .sub,#catalog .osec").forEach(el=>spy.observe(el))}
+  const subs=[...document.querySelectorAll("#catalog .sub")],osecs=[...document.querySelectorAll("#catalog .osec")],links=[...document.querySelectorAll("#toc a")],sel=$("gsel");
+  let cur=subs[0].id;
+  const show=()=>{const q=$("q").value.trim().toLowerCase();let n=0;
+    document.querySelectorAll("#catalog .sv").forEach(s=>{const ok=!q||s.dataset.t.includes(q);s.hidden=!ok;if(ok)n++});
+    subs.forEach(g=>{g.hidden=q?!g.querySelector(".sv:not([hidden])"):g.id!==cur});
+    osecs.forEach(o=>{o.hidden=!o.querySelector(".sub:not([hidden])")});
+    $("empty").hidden=n>0;links.forEach(a=>a.classList.toggle("cur",!q&&a.getAttribute("href")==="#"+cur));if(sel)sel.value=cur};
+  const pick=(g,go)=>{if(!$(g))return;cur=g;$("q").value="";show();if(go)$(g).scrollIntoView({block:"start"})};
+  const first=o=>{const x=$(o)&&$(o).querySelector(".sub");return x?x.id:""};
+  $("q").addEventListener("input",show);
+  if(sel)sel.addEventListener("change",()=>{pick(sel.value,true);history.replaceState(null,"","#"+sel.value)});
   if(matchMedia("(max-width:960px)").matches)$("tocd").open=false;
-  $("toc").addEventListener("click",()=>{if(matchMedia("(max-width:960px)").matches)$("tocd").open=false});
-  const jump=()=>{const h=location.hash.slice(1);if(!/^s\d+$/.test(h))return;const el=$(h);if(!el)return;el.scrollIntoView({block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1800)};
-  window.addEventListener("hashchange",jump);setTimeout(jump,60);
-}
+  $("toc").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const h=a.getAttribute("href").slice(1),g=/^o/.test(h)?first(h):h;pick(g,true);history.replaceState(null,"","#"+g);
+    if(matchMedia("(max-width:960px)").matches)$("tocd").open=false});
+  const fromHash=()=>{const h=location.hash.slice(1);
+    if(/^g\d+$/.test(h))pick(h,true);else if(/^o\d$/.test(h))pick(first(h),true);
+    else if(/^s\d+$/.test(h)&&$(h)){pick($(h).closest(".sub").id,false);openSv()}else show()};
+  window.addEventListener("hashchange",fromHash);fromHash();
+}else{window.addEventListener("hashchange",openSv);setTimeout(openSv,60)}
+
+/* services menu: opens on hover on a computer, on tap on phones and touch screens */
+if($("mgb")){const b=$("mgb"),p=$("mgp"),set=o=>{p.classList.toggle("open",o);b.setAttribute("aria-expanded",o)};
+  b.addEventListener("click",e=>{if(!matchMedia("(hover:none),(max-width:820px)").matches)return;e.preventDefault();set(!p.classList.contains("open"))});
+  document.addEventListener("click",e=>{if(!e.target.closest(".mg"))set(false)});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&p.contains(document.activeElement)||e.key==="Escape"&&document.activeElement===b){set(false);document.activeElement.blur()}});
+  const mg=b.parentNode;mg.addEventListener("mouseenter",()=>b.setAttribute("aria-expanded",true));mg.addEventListener("mouseleave",()=>b.setAttribute("aria-expanded",p.classList.contains("open")))}
 
 /* packages page: industry tabs */
 const tabs=[...document.querySelectorAll(".sec")];
@@ -108,7 +135,7 @@ if($("form")){let text="",busy=false;
     $("ok").classList.remove("show");$("out").classList.remove("show");
     if(!v("f-name")||!/^\S+@\S+\.\S+$/.test(v("f-email"))){$("ferr").textContent="Please add your name and a valid email address.";return}
     $("ferr").textContent="";
-    text=[`Name: ${v("f-name")}`,`Email: ${v("f-email")}`,v("f-phone")&&`Phone or WhatsApp: ${v("f-phone")}`,v("f-biz")&&`Business: ${v("f-biz")}`,v("f-area")&&`Needs most: ${v("f-area")}`,pkgs.length&&`Packages: ${pkgs.join(", ")}`,quote.length&&`Services:\n${quote.map(id=>"- "+SV[id]).join("\n")}`,v("f-msg")&&`Details:\n${v("f-msg")}`].filter(Boolean).join("\n");
+    text=[`Name: ${v("f-name")}`,`Email: ${v("f-email")}`,v("f-phone")&&`Phone or WhatsApp: ${v("f-phone")}`,v("f-biz")&&`Business: ${v("f-biz")}`,v("f-area")&&`Needs most: ${v("f-area")}`,pkgs.length&&`Packages: ${pkgs.join(", ")}`,quote.length&&`Services:\n${quote.map(id=>"- "+NM(id)).join("\n")}`,v("f-msg")&&`Details:\n${v("f-msg")}`].filter(Boolean).join("\n");
     $("mail").href=`mailto:info@compugeniusdigital.com?subject=${encodeURIComponent("Quote request from "+v("f-name"))}&body=${encodeURIComponent(text)}`;
     const d=new FormData();d.append("name",v("f-name"));d.append("email",v("f-email"));d.append("text",text);d.append("website",$("f-web").value);
     busy=true;$("send").disabled=true;$("send").textContent="Sending...";let ok=false;
@@ -117,7 +144,7 @@ if($("form")){let text="",busy=false;
     if(ok){$("form").reset();$("ok").classList.add("show")}else $("out").classList.add("show")});
   $("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent="Copied"}catch(x){e.target.textContent="Copy did not work. Please use the email button."}});
 }
-window.CG_LIST={text:()=>[pkgs.length&&`Packages: ${pkgs.join(", ")}`,quote.length&&quote.map(id=>"- "+SV[id]).join("\n")].filter(Boolean).join("\n"),clear:()=>{quote=[];pkgs=[];save();paint()}};
+window.CG_LIST={text:()=>[pkgs.length&&`Packages: ${pkgs.join(", ")}`,quote.length&&quote.map(id=>"- "+NM(id)).join("\n")].filter(Boolean).join("\n"),clear:()=>{quote=[];pkgs=[];tz={};save();paint()}};
 paint();
 })();
 // Service videos: show a picture first, load YouTube only when the visitor presses play
