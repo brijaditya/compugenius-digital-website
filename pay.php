@@ -31,17 +31,32 @@ if (field('website', 200) !== '') out(['ok' => true, 'href' => $SET['manual_link
 $js = @file_get_contents(__DIR__ . '/js/data.js');
 if (!$js || !preg_match('/CG_SERVICES=(\{.*?\});/s', $js, $a) || !preg_match('/CG_TIERS=(\{.*?\});/s', $js, $b)) out(['ok' => false, 'error' => 'The price list could not be read.'], 500);
 $names = json_decode($a[1], true); $tiers = json_decode($b[1], true);
-$id = field('s', 6); $k = (int)field('k', 1); $SZ = ['Small', 'Medium', 'Large'];
-if (!isset($names[$id], $tiers[$id]) || $k < 0 || $k > 2 || !isset($tiers[$id][$k])) out(['ok' => false, 'error' => 'That package was not found.'], 400);
-$price = (int)$tiers[$id][$k]; $unit = (string)$tiers[$id][3];
-/* two ways to pay a package that is not monthly:
+$SZ = ['Small', 'Medium', 'Large']; $detail = '';
+$pk = field('pk', 8);
+if ($pk !== '') {
+  /* an industry package: the Small size of each service in it, 10% less than buying them one by one.
+     The first payment is the one-time part plus the first month of the monthly part. */
+  if (!preg_match('/CG_PKGS=(\{.*?\});/s', $js, $c)) out(['ok' => false, 'error' => 'The package list could not be read.'], 500);
+  $pkgs = json_decode($c[1], true);
+  if (!isset($pkgs[$pk])) out(['ok' => false, 'error' => 'That package was not found.'], 400);
+  $one = 0; $mon = 0;
+  foreach ($pkgs[$pk][1] as $sid) { $t = $tiers[(string)$sid]; if ($t[3] === 'a month') $mon += (int)$t[0]; else $one += (int)$t[0]; $detail .= '- ' . $names[(string)$sid] . " (Small)\n"; }
+  $one = (int)floor($one * 0.9); $mon = (int)floor($mon * 0.9);
+  $price = $one + $mon; $unit = $mon ? "first payment (\$$one one time + \$$mon for the first month, then \$$mon a month)" : 'one time';
+  $canSplit = $mon === 0; $base = $pkgs[$pk][0] . ' package';
+} else {
+  $id = field('s', 6); $k = (int)field('k', 1);
+  if (!isset($names[$id], $tiers[$id]) || $k < 0 || $k > 2 || !isset($tiers[$id][$k])) out(['ok' => false, 'error' => 'That package was not found.'], 400);
+  $price = (int)$tiers[$id][$k]; $unit = (string)$tiers[$id][3];
+  $canSplit = $unit !== 'a month'; $base = $names[$id] . ' (' . $SZ[$k] . ' package' . ($unit === 'a month' ? ', first month' : '') . ')';
+}
+/* two ways to pay when nothing in it is monthly:
    full = the price shown, paid now.  half = the price plus 20%, rounded up to the next $10, paid in two equal parts
-   (half now, half before we deliver). Monthly services are always paid in full for the month. */
-$canSplit = $unit !== 'a month';
+   (half now, half before we deliver). Anything with a monthly part is paid in full. */
 $plan = ($canSplit && field('plan', 8) === 'half') ? 'half' : 'full';
 $splitTotal = (int)(ceil($price * 1.2 / 10) * 10);
 $charge = $plan === 'half' ? (int)($splitTotal / 2) : $price;
-$item = $names[$id] . ' (' . $SZ[$k] . ' package' . ($unit === 'a month' ? ', first month' : '') . ($plan === 'half' ? ', first half of $' . $splitTotal : '') . ')';
+$item = $base . ($plan === 'half' ? ', first half of $' . $splitTotal : '');
 
 $first = field('first', 60); $last = field('last', 60); $email = field('email', 120); $phone = field('phone', 40); $biz = field('biz', 160);
 if ($first === '' || $last === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) out(['ok' => false, 'error' => 'Please add your first name, last name and a valid email address.'], 400);
@@ -70,6 +85,7 @@ if ($href === '') { $href = $SET['manual_link']; $manual = true; }
 $text = "Someone pressed Buy now on the website. This is not proof of payment. Wait for Clover's payment email.\n\n"
   . "Package: $item\nPrice shown on the website: \$$price $unit\n"
   . ($plan === 'half' ? "Chosen: pay in two parts, total \$$splitTotal. Paying now: \$$charge. Still to pay before delivery: \$" . ($splitTotal - $charge) . "\n" : "Chosen: pay in full. Paying now: \$$charge\n")
+  . ($detail !== '' ? "\nServices in the package:\n$detail" : '')
   . "\nName: $first $last\nEmail: $email\n" . ($phone !== '' ? "Mobile: $phone\n" : '') . ($biz !== '' ? "Business: $biz\n" : '')
   . "\nPayment page: " . ($manual ? 'the "Pay any amount" link (buyer types the amount)' : 'Clover page for the exact amount') . "\n" . ($note !== '' ? "\nNote: $note\n" : '');
 $headers = "From: Compugenius Digital <info@compugeniusdigital.com>\r\nReply-To: $email\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8";
