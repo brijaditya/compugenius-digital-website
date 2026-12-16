@@ -688,3 +688,9 @@ ol.hiw .svp li{display:flex;flex-direction:row;justify-content:space-between;ali
 ol.hiw .svp li::before,ol.hiw .svp li::after{content:none}
 @media(max-width:820px){.pt{min-width:0;font-size:14.5px}.pt th,.pt td{padding:11px 10px}.pt th:nth-child(2),.pt td:nth-child(2),.pt th:nth-child(4),.pt td:nth-child(4),.pt th:nth-child(6),.pt td:nth-child(6){display:none}.pt thead th{white-space:normal;font-size:12px}}
 @media(max-width:420px){.pt th,.pt td{padding:10px 7px}.pt{font-size:13.5px}}
+/* help bar under the menu on every page: not sure which service fits? book a free call */
+.helpbar{background:#fff7c2;color:#0b1433;border-bottom:1px solid #eadf8a}
+.helpbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px 22px;padding-top:10px;padding-bottom:10px}
+.helpbar p{margin:0;font-size:15.5px;line-height:1.45}
+.helpbar .btn{flex:none;min-height:40px;padding:8px 18px;font-size:15px;background:#0b1433;color:#fff}
+@media(max-width:720px){.helpbar .wrap{flex-direction:column;align-items:flex-start}.helpbar p{font-size:14.5px}}
