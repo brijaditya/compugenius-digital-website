@@ -204,3 +204,12 @@ window.Tawk_API=window.Tawk_API||{};window.Tawk_LoadStart=new Date();
 Tawk_API.customStyle={visibility:{desktop:{position:"br",xOffset:20,yOffset:20},mobile:{position:"bl",xOffset:12,yOffset:12}}};
 (function(){const go=()=>{const s=document.createElement("script");s.async=true;s.src="https://embed.tawk.to/6b21539ba176bc43c45d2074/1k9t2t71f";s.charset="UTF-8";s.setAttribute("crossorigin","*");document.body.appendChild(s)};
   const later=()=>setTimeout(go,1500);if(document.readyState==="complete")later();else window.addEventListener("load",later)})();
+// Words next to the chat icon: "We are here. Chat with us!". A click opens the chat. Hidden while the chat box is open.
+(function(){const n=document.createElement("button");n.type="button";n.className="chatnote";n.hidden=true;
+  if(/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent))n.classList.add("m");
+  n.innerHTML="<i></i>We are here. Chat with us!";
+  n.addEventListener("click",()=>{if(window.Tawk_API&&Tawk_API.maximize)Tawk_API.maximize()});
+  const add=()=>document.body.appendChild(n);if(document.body)add();else document.addEventListener("DOMContentLoaded",add);
+  const show=()=>{n.hidden=false},hide=()=>{n.hidden=true};
+  Tawk_API.onLoad=()=>{if(!(Tawk_API.isChatMaximized&&Tawk_API.isChatMaximized())&&!(Tawk_API.isChatHidden&&Tawk_API.isChatHidden()))show()};
+  Tawk_API.onChatMaximized=hide;Tawk_API.onChatMinimized=show;Tawk_API.onChatHidden=hide})();

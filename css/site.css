@@ -692,3 +692,9 @@ ol.hiw .svp li::before,ol.hiw .svp li::after{content:none}
 .logo text[fill="#ffffff"],.logo circle[fill="#ffffff"],.logo path[fill="#ffffff"],.mk [fill="#ffffff"],.mk [fill="#fff"]{fill:#0b1433}
 .logo stop:nth-child(1){stop-color:#3b4fd8}.logo stop:nth-child(2){stop-color:#0b8f96}.logo stop:nth-child(3){stop-color:#e8452c}
 .ind svg,.sec svg{background:var(--navy2);border-radius:14px;padding:5px}
+/* words next to the chat icon: we are here, chat with us */
+.chatnote{position:fixed;z-index:29;right:92px;bottom:31px;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:#0b1433;font:700 15px "Red Hat Text",sans-serif;box-shadow:0 6px 20px rgba(11,20,51,.22);cursor:pointer;white-space:nowrap}
+.chatnote[hidden]{display:none}
+.chatnote i{width:9px;height:9px;border-radius:50%;background:#19b35c;flex:none}
+.chatnote.m{right:auto;left:12px;bottom:82px;min-height:34px;padding:0 13px;font-size:14px}
+@media print{.chatnote{display:none}}
