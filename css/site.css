@@ -12,7 +12,7 @@ p{margin:0}
 a{color:var(--link)}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.dark{background:var(--sky);color:var(--ink)}
+.dark{background:radial-gradient(#a9cef4 1.2px,transparent 1.4px) 0 0/22px 22px,radial-gradient(circle at 92% 15%,rgba(247,228,99,.3),transparent 35%),radial-gradient(circle at 5% 100%,rgba(79,193,198,.4),transparent 40%),radial-gradient(circle at 60% 120%,rgba(232,69,44,.14),transparent 40%),linear-gradient(135deg,#cfe6ff,#e8f3ff);color:var(--ink)}
 .dark a{color:var(--link)}
 .soft{background:var(--soft)}
 .lede{font-size:18px;color:var(--mut);max-width:58ch;margin-top:16px}
@@ -22,7 +22,7 @@ a{color:var(--link)}
 .kick{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink);background:rgba(255,255,255,.7);border:1px solid rgba(11,20,51,.12);border-radius:999px;padding:6px 14px 6px 10px;margin-bottom:18px}
 .kick i{width:12px;height:12px;border-radius:4px;background:var(--blue);box-shadow:none}
 /* nav */
-nav.top{position:sticky;top:0;z-index:20;background:var(--sky);color:var(--ink);border-bottom:1px solid var(--skyline)}
+nav.top{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#b4e0ee,#d3e9fb 38%,#e2e6f3 68%,#ebf0dd);color:var(--ink);border-bottom:1px solid var(--skyline)}
 nav.top .wrap{display:flex;align-items:center;gap:6px 22px;padding:12px max(5vw,16px);position:relative}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;max-width:70vw}
 .brand .logo{max-width:100%;height:auto;filter:none}
@@ -321,7 +321,7 @@ textarea{min-height:130px;resize:vertical}
 .doc p{margin-top:8px;color:var(--mut)}
 .eff{margin-top:18px;font-size:15px;color:#3d4a75}
 /* footer */
-footer{background:var(--sky2);color:#3d4a75;font-size:15px}
+footer{background:radial-gradient(#a9cef4 1.2px,transparent 1.4px) 0 0/22px 22px,linear-gradient(90deg,#b4e0ee,#d3e9fb 38%,#e2e6f3 68%,#ebf0dd);color:#3d4a75;font-size:15px}
 footer .wrap.cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
 footer .cols>div:first-child{display:grid;gap:8px;align-content:start}
 footer h3{color:var(--ink);font-size:16px;margin-bottom:10px}
@@ -433,7 +433,7 @@ p.bsum{display:block;margin:0;padding:10px 14px;border-radius:10px;background:#f
 .shade.open{opacity:1;visibility:visible;transition-delay:0s}
 .drawer{position:fixed;z-index:51;top:0;right:0;bottom:0;width:min(430px,100vw);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);box-shadow:-24px 0 60px rgba(6,12,40,.3);transform:translateX(104%);visibility:hidden;transition:transform .36s cubic-bezier(.2,.8,.2,1),visibility 0s .36s}
 .drawer.open{transform:none;visibility:visible;transition-delay:0s}
-.drawer header{display:flex;align-items:center;gap:10px;padding:18px 16px 18px 24px;background:var(--sky);color:var(--ink);border-bottom:5px solid;border-image:linear-gradient(90deg,var(--blue) 0 25%,var(--teal) 25% 50%,var(--sun) 50% 75%,var(--red) 75%) 1}
+.drawer header{display:flex;align-items:center;gap:10px;padding:18px 16px 18px 24px;background:linear-gradient(90deg,#b4e0ee,#d3e9fb 38%,#e2e6f3 68%,#ebf0dd);color:var(--ink);border-bottom:5px solid;border-image:linear-gradient(90deg,var(--blue) 0 25%,var(--teal) 25% 50%,var(--sun) 50% 75%,var(--red) 75%) 1}
 .drawer header h2{font-size:24px}
 .drawer header span{font:600 13px "Red Hat Text",sans-serif;color:var(--navy);background:var(--sun);border-radius:999px;padding:3px 10px}
 .drawer header span:empty{display:none}
@@ -450,7 +450,7 @@ p.bsum{display:block;margin:0;padding:10px 14px;border-radius:10px;background:#f
 .dbody .none{display:grid;gap:8px;justify-items:start;padding:36px 0}
 .dbody .none b{font:800 22px "Red Hat Display",sans-serif}
 .dbody .none p{margin:0 0 10px;color:var(--mut)}
-.drawer footer{display:grid;gap:8px;padding:16px 24px 18px;border-top:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.drawer footer{background-image:none;display:grid;gap:8px;padding:16px 24px 18px;border-top:1px solid var(--line);background:var(--soft);color:var(--ink)}
 .drawer footer[hidden]{display:none}
 .drawer footer p{margin:0;font-size:14px;color:var(--mut);text-align:center}
 .drawer footer .lnk{margin:0;justify-self:center;color:var(--mut)}
