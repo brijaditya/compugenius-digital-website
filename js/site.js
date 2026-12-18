@@ -77,7 +77,7 @@ const paint=()=>{
     if(k!=null){const c=b.closest(".pzp");if(c)c.classList.toggle("on",on)}
     b.textContent=k!=null?(on?`${SZ[k]} added to my list`:`+ Add ${SZ[k]} to my list`):(on?"Added to my list":"+ Add to my list")});
   document.querySelectorAll(".tier .btn[data-lbl]").forEach(b=>{const on=pkgs.includes(b.dataset.lbl);b.classList.toggle("done",on);b.textContent=on?`${b.dataset.name} added to my list`:`Add ${b.dataset.name} to my list`});
-  if($("qlist"))$("qlist").innerHTML=(pkgs.length?`<p style="margin-top:8px;color:#e6eaff">Packages: ${pkgs.map(esc).join(", ")}</p>`:"")+(quote.length?`<ol>${quote.map(id=>`<li>${esc(NM(id))}<button type="button" class="lnk" data-rm="${id}" aria-label="Remove ${esc(NM(id))}">remove</button></li>`).join("")}</ol><button type="button" class="lnk" id="clr" style="margin:8px 0 0">clear all</button>`:"");
+  if($("qlist"))$("qlist").innerHTML=(pkgs.length?`<p style="margin-top:8px;color:#0b1433">Packages: ${pkgs.map(esc).join(", ")}</p>`:"")+(quote.length?`<ol>${quote.map(id=>`<li>${esc(NM(id))}<button type="button" class="lnk" data-rm="${id}" aria-label="Remove ${esc(NM(id))}">remove</button></li>`).join("")}</ol><button type="button" class="lnk" id="clr" style="margin:8px 0 0">clear all</button>`:"");
   if($("qempty")){$("qempty").hidden=!!(pkgs.length||quote.length)}else if($("qlist"))$("qlist").parentNode.hidden=!(pkgs.length||quote.length);
 };
 document.addEventListener("click",e=>{
