@@ -721,3 +721,10 @@ svg[viewBox="0 0 320 200"] [stroke="#fff"]{stroke:#0b1433}
 .fsv .btn.ghost{color:#0b1433}
 #free-services{scroll-margin-top:70px}
 @media(max-width:600px){.fsvh{flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;margin-inline:auto}}
+/* introductory offer note */
+.offer{margin-top:14px;padding:10px 14px;border:1px solid #cfe0fb;border-radius:12px;background:#f3f8ff;color:#27335e;font-size:14.5px;line-height:1.5;max-width:86ch;text-align:left}
+.offer b{color:#2f40c4}
+.offer+.pzn,.care+.offer{margin-top:8px}
+.offer+.tiers,.offer+.tease{margin-top:18px}
+.center .offer{margin-inline:auto}
+.payp~.offer{margin:0 0 12px}

@@ -5,16 +5,17 @@
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const q=new URLSearchParams(location.search),id=q.get("s"),k=+q.get("k"),pk=q.get("pk"),SV=window.CG_SERVICES||{},TR=window.CG_TIERS||{},PK=window.CG_PKGS||{},SZ=["Small","Medium","Large"];
 let price,split,title,note,send={};
+const offer='<p class="offer"><b>Christmas offer.</b> This is an introductory price. The price may go up later, and we may end this offer at any time.</p>';
 const more='<p class="payx">If your job needs more than this package covers, we tell you the price in writing before any extra work.</p>';
 if(pk&&PK[pk]){const ids=PK[pk][1];let one=0,mon=0;ids.forEach(i=>{const t=TR[i];if(t[3]==="a month")mon+=t[0];else one+=t[0]});
   one=Math.floor(one*.9);mon=Math.floor(mon*.9);price=one+mon;split=!mon;title=PK[pk][0]+" package";note=title;send={pk};
   $("pays").innerHTML=`<h2>Your package</h2><p class="payk">Industry package</p><p class="payt">${esc(PK[pk][0])}</p>
-<p class="payp"><b>$${price}</b> ${mon?"first payment":"one time"}</p>${mon?`<p class="payx">This is $${one} one time plus $${mon} for the first month. After that it is $${mon} a month, and you can stop any time before the next month.</p>`:""}
+<p class="payp"><b>$${price}</b> ${mon?"first payment":"one time"}</p>${mon?`<p class="payx">This is $${one} one time plus $${mon} for the first month. The monthly price is an introductory price for the first month only. It may go up after that. We tell you the price before each later month, and you can stop any time before the next month.</p>`:""}${offer}
 <p class="payl">Small size of each service:</p><ul class="payu">${ids.map(i=>`<li><a href="services.html#s${i}">${esc(SV[i])}</a></li>`).join("")}</ul>${more}
 <p><a href="packages.html">See all industry packages</a></p>`}
 else if(SV[id]&&TR[id]&&k>=0&&k<=2){const t=TR[id],unit=t[3],monthly=unit==="a month";price=t[k];split=!monthly;title=SV[id];note=`${SV[id]} (${SZ[k]})`;send={s:id,k};
   $("pays").innerHTML=`<h2>Your package</h2><p class="payk">${esc(SZ[k])} package</p><p class="payt">${esc(SV[id])}</p>
-<p class="payp"><b>$${price}</b> ${esc(unit)}</p>${monthly?'<p class="payx">This payment is for the first month. We send a payment link for each later month, and you can stop any time before the next month.</p>':""}${more}
+<p class="payp"><b>$${price}</b> ${esc(unit)}</p>${monthly?'<p class="payx">This payment is for the first month, at the introductory price. The price may go up after that. We tell you the price and send a payment link for each later month, and you can stop any time before the next month.</p>':""}${offer}${more}
 <p><a href="services.html#s${esc(id)}">See what is included, or change the package</a></p>`}
 else{$("pays").innerHTML='<h2>Choose a package first</h2><p>Open any service, pick Small, Medium or Large and press "Buy now".</p><p style="margin-top:14px"><a class="btn" href="services.html">See services and prices</a></p>';return}
 /* two ways to pay (not when something in it is monthly): in full at the price shown, or in two halves at a slightly higher total */
