@@ -708,3 +708,16 @@ ol.hiw .svp li::before,ol.hiw .svp li::after{content:none}
 .resp li .hi svg [fill="#ffffff"],.resp li .hi svg [fill="#fff"],.pk-top .kicker svg [fill="#ffffff"],.pk-top .kicker svg [fill="#fff"],.why svg [fill="#ffffff"],.why svg [fill="#fff"],.ind svg [fill="#ffffff"],.ind svg [fill="#fff"],.sec svg [fill="#ffffff"],.sec svg [fill="#fff"]{fill:#0b1433}
 .resp li .hi svg [stroke="#ffffff"],.resp li .hi svg [stroke="#fff"],.pk-top .kicker svg [stroke="#ffffff"],.pk-top .kicker svg [stroke="#fff"],.why svg [stroke="#ffffff"],.why svg [stroke="#fff"],.ind svg [stroke="#ffffff"],.ind svg [stroke="#fff"],.sec svg [stroke="#ffffff"],.sec svg [stroke="#fff"]{stroke:#0b1433}
 svg[viewBox="0 0 320 200"] [stroke="#fff"]{stroke:#0b1433}
+/* free services section shown on every page (built by tools/free-services-section.py) */
+.fsv .center{margin-bottom:26px}
+.fsvb{display:inline-block;background:#d9f7e8;color:#0b5c41;font:800 14px "Red Hat Text",sans-serif;padding:5px 14px;border-radius:999px;margin-bottom:12px;letter-spacing:.02em}
+.fsv .fr{padding:18px 18px 16px}
+.fsv .fr h3{font-size:18px}
+.fsv .fr p{margin-bottom:14px}
+.fsvh{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:26px 0 0;padding:0;color:#0b1433;font:600 16px "Red Hat Text",sans-serif}
+.fsvh li{display:flex;align-items:center;gap:9px}
+.fsvh b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#d9ecff;color:#0b1433;font-size:14px;flex:none}
+.fsvc{justify-content:center;margin-top:22px}
+.fsv .btn.ghost{color:#0b1433}
+#free-services{scroll-margin-top:70px}
+@media(max-width:600px){.fsvh{flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;margin-inline:auto}}
