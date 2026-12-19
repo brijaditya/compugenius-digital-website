@@ -216,3 +216,18 @@ Tawk_API.customStyle={visibility:{desktop:{position:"br",xOffset:20,yOffset:20},
   const add=()=>document.body.appendChild(n);if(document.body)add();else document.addEventListener("DOMContentLoaded",add);
   Tawk_API.onLoad=()=>{if(!(Tawk_API.isChatMaximized&&Tawk_API.isChatMaximized())&&!(Tawk_API.isChatHidden&&Tawk_API.isChatHidden()))show()};
   Tawk_API.onChatMaximized=hide;Tawk_API.onChatMinimized=show;Tawk_API.onChatHidden=hide})();
+
+/* 19 Dec 2026: fade sections in as they scroll into view. Anything already on screen, and everything if the browser is old or the visitor asks for less motion, stays visible. */
+(function(){try{
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var vh=window.innerHeight||800,els=[];
+  document.querySelectorAll("main section .wrap>h2,main section .wrap>.lede,main section .center,main .why>div,main .way,main .fr,main .step,main .pc,main .tz,main .svl>.sv,main .faq>details,main .vid .ytf").forEach(function(el){
+    if(el.closest(".rv"))return;var r=el.getBoundingClientRect();if(r.top<vh*0.92)return;
+    var sib=el.parentNode?Array.prototype.indexOf.call(el.parentNode.children,el):0;
+    el.style.setProperty("--rd",(Math.min(sib,5)*70)+"ms");el.classList.add("rv");els.push(el)});
+  if(!els.length)return;
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:0.05});
+  els.forEach(function(el){io.observe(el)});
+  /* safety: never leave anything hidden */
+  window.addEventListener("load",function(){setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<(window.innerHeight||800))el.classList.add("in")})},1200)});
+}catch(e){document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")})}})();
