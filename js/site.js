@@ -188,6 +188,21 @@ if($("form")){let text="",busy=false;
     if(ok){$("form").reset();$("ok").classList.add("show")}else $("out").classList.add("show")});
   $("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent="Copied"}catch(x){e.target.textContent="Copy did not work. Please use the email button."}});
 }
+/* short message form in the closing box of every page. It uses the same send.php as before. */
+document.querySelectorAll(".cform").forEach(f=>{const el=f.elements,err=f.querySelector(".ferr"),ok=f.querySelector(".cf-ok"),b=f.querySelector(".btn");let busy=false;
+  f.addEventListener("submit",async e=>{e.preventDefault();if(busy)return;ok.hidden=true;err.textContent="";
+    const name=el.name.value.trim(),email=el.email.value.trim(),msg=el.text.value.trim();
+    const stop=(t,x)=>{err.textContent=t;x.focus()};
+    if(!name)return stop("Please write your name.",el.name);
+    if(!/^\S+@\S+\.\S+$/.test(email))return stop("Please write a valid email address.",el.email);
+    if(!msg)return stop("Please tell us how we can help.",el.text);
+    const text=`Name: ${name}\nEmail: ${email}\nPage: ${location.pathname}\n\nHow can we help?\n${msg}`;
+    const d=new FormData();d.append("name",name);d.append("email",email);d.append("text",text);d.append("website",el.website.value);
+    busy=true;b.disabled=true;b.textContent="Sending...";let sent=false;
+    try{const r=await fetch("/send.php",{method:"POST",body:d});sent=r.ok&&(await r.json()).ok===true}catch(x){}
+    busy=false;b.disabled=false;b.textContent="Send message";
+    if(sent){f.reset();ok.textContent="Thank you. Your message has been sent. We will reply by email.";ok.hidden=false}
+    else err.innerHTML=`Sorry, your message was not sent. Please <a href="mailto:info@compugeniusdigital.com?subject=${encodeURIComponent("Message from "+name)}&amp;body=${encodeURIComponent(text).replace(/'/g,"%27")}">send it by email</a> instead.`})});
 window.CG_LIST={text:()=>[pkgs.length&&`Packages: ${pkgs.join(", ")}`,quote.length&&quote.map(id=>"- "+NM(id)).join("\n")].filter(Boolean).join("\n"),clear:()=>{quote=[];pkgs=[];tz={};save();paint()}};
 paint();
 })();
