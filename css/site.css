@@ -756,3 +756,10 @@ svg[viewBox="0 0 320 200"] [stroke="#fff"]{stroke:#0b1433}
 .cform a{color:var(--link)}
 @media(max-width:820px){.closer.cfm{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.closer.cfm{padding:26px 16px}}
+
+/* 25 Dec 2026: Meet the founder (About page and a short version on Home) */
+.fdrc{padding:clamp(24px,4vw,48px);border-radius:24px;background:linear-gradient(135deg,#e3f7f8,#e6f1ff 55%,#fdf9df);border:1px solid var(--skyline)}
+.fdrc p{color:var(--mut);max-width:72ch;margin-top:14px;font-size:17px}
+.fdrc .fdrl{color:var(--ink);font-size:clamp(19px,2vw,23px);line-height:1.45;font-weight:500}
+.fdrc .cta{margin-top:22px}
+.fdrc .btn.ghost{color:var(--ink)}
