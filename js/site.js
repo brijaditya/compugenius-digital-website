@@ -1,4 +1,18 @@
 /* Compugenius Digital: menu, quote list, service search, industry tabs and the contact form. */
+/* Google Analytics (GA4, property "Compugenius Digital"). Runs only on the live website.
+   cgt(name, details) counts an action. Never pass a name, email, phone number or message to it.
+   Visitors in Europe, the UK and Switzerland are counted without cookies. */
+window.dataLayer=window.dataLayer||[];
+window.cgt=function(n,p){try{if(window.gtag)window.gtag("event",n,p||{})}catch(e){}};
+(function(){if(!/^(www\.)?compugeniusdigital\.com$/.test(location.hostname))return;const G="G-JCM4EJQ092";
+window.gtag=function(){window.dataLayer.push(arguments)};
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});
+gtag("js",new Date());gtag("config",G);
+const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+G;document.head.appendChild(s);
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href");
+  if(/^mailto:/.test(h))cgt("email_click");else if(/^book\.html/.test(h))cgt("book_call_click",{button:a.textContent.trim().slice(0,60)});
+  else if(/^pay\.html/.test(h))cgt("buy_now_click",{package_link:h.slice(0,60)})})})();
 (function(){
 const $=id=>document.getElementById(id);
 const SV=window.CG_SERVICES||{};
@@ -54,7 +68,7 @@ const items=n=>`${n} ${n===1?"item":"items"}`;
 const TICK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',MINUS='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg>';
 const hidePeek=()=>{clearTimeout(peekT);if($("peek"))$("peek").classList.remove("on")};
 const peek=(name,added,title)=>{if(onBook||$("drawer").classList.contains("open"))return;const p=$("peek"),n=quote.length+pkgs.length;
-  p.classList.toggle("off",!added);$("peek-i").innerHTML=added?TICK:MINUS;
+  p.classList.toggle("off",!added);if(added)cgt("add_to_list");$("peek-i").innerHTML=added?TICK:MINUS;
   $("peek-t").textContent=title||(added?"Added to your list":"Removed from your list");$("peek-n").textContent=name;
   $("peek-c").textContent=n?`${items(n)} in your list`:"Your list is empty now";
   p.classList.remove("run");void p.offsetWidth;p.classList.add("on","run");
@@ -185,7 +199,7 @@ if($("form")){let text="",busy=false;
     busy=true;$("send").disabled=true;$("send").textContent="Sending...";let ok=false;
     try{const r=await fetch("send.php",{method:"POST",body:d});ok=r.ok&&(await r.json()).ok===true}catch(x){}
     busy=false;$("send").disabled=false;$("send").textContent="Send my request";
-    if(ok){$("form").reset();$("ok").classList.add("show")}else $("out").classList.add("show")});
+    if(ok){cgt("generate_lead",{lead_type:"request form"});$("form").reset();$("ok").classList.add("show")}else $("out").classList.add("show")});
   $("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent="Copied"}catch(x){e.target.textContent="Copy did not work. Please use the email button."}});
 }
 /* short message form in the closing box of every page. It uses the same send.php as before. */
@@ -201,7 +215,7 @@ document.querySelectorAll(".cform").forEach(f=>{const el=f.elements,err=f.queryS
     busy=true;b.disabled=true;b.textContent="Sending...";let sent=false;
     try{const r=await fetch("/send.php",{method:"POST",body:d});sent=r.ok&&(await r.json()).ok===true}catch(x){}
     busy=false;b.disabled=false;b.textContent="Send message";
-    if(sent){f.reset();ok.textContent="Thank you. Your message has been sent. We will reply by email.";ok.hidden=false}
+    if(sent){cgt("generate_lead",{lead_type:"message"});f.reset();ok.textContent="Thank you. Your message has been sent. We will reply by email.";ok.hidden=false}
     else err.innerHTML=`Sorry, your message was not sent. Please <a href="mailto:info@compugeniusdigital.com?subject=${encodeURIComponent("Message from "+name)}&amp;body=${encodeURIComponent(text).replace(/'/g,"%27")}">send it by email</a> instead.`})});
 window.CG_LIST={text:()=>[pkgs.length&&`Packages: ${pkgs.join(", ")}`,quote.length&&quote.map(id=>"- "+NM(id)).join("\n")].filter(Boolean).join("\n"),clear:()=>{quote=[];pkgs=[];tz={};save();paint()}};
 paint();
@@ -230,7 +244,7 @@ Tawk_API.customStyle={visibility:{desktop:{position:"br",xOffset:20,yOffset:20},
   n.querySelector(".cn-n").addEventListener("click",()=>{no=true;hide();try{sessionStorage.setItem(K,"1")}catch(e){}});
   const add=()=>document.body.appendChild(n);if(document.body)add();else document.addEventListener("DOMContentLoaded",add);
   Tawk_API.onLoad=()=>{if(!(Tawk_API.isChatMaximized&&Tawk_API.isChatMaximized())&&!(Tawk_API.isChatHidden&&Tawk_API.isChatHidden()))show()};
-  Tawk_API.onChatMaximized=hide;Tawk_API.onChatMinimized=show;Tawk_API.onChatHidden=hide})();
+  Tawk_API.onChatStarted=()=>cgt("chat_started");Tawk_API.onChatMaximized=hide;Tawk_API.onChatMinimized=show;Tawk_API.onChatHidden=hide})();
 
 /* 19 Dec 2026: fade sections in as they scroll into view. Anything already on screen, and everything if the browser is old or the visitor asks for less motion, stays visible. */
 (function(){try{

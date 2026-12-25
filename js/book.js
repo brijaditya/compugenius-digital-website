@@ -80,7 +80,7 @@ $("bform").addEventListener("submit",async e=>{e.preventDefault();if(busy)return
   busy=true;$("bsend").disabled=true;$("bsend").textContent="Booking...";let j=null;
   try{const r=await fetch("book.php",{method:"POST",body:d});j=await r.json()}catch(x){}
   busy=false;$("bsend").disabled=false;$("bsend").textContent="Book my free call";
-  if(j&&j.ok)done(t,list,j.link||"");
+  if(j&&j.ok){if(window.cgt)cgt("generate_lead",{lead_type:"booked call"});done(t,list,j.link||"")}
   else if(j&&j.why==="taken"){slot=0;$("berr").textContent="Sorry, that time was just taken. Please pick another time.";load()}
   else if(j&&j.why==="details")$("berr").textContent="Please check your name, email address and mobile number.";
   else $("bfail").classList.add("show");

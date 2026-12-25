@@ -29,7 +29,7 @@ $("payf").hidden=false;$("psend").textContent=label();
 let busy=false;
 $("payf").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const v=x=>$(x).value.trim();
   if(!v("p-first")||!v("p-last")||!/^\S+@\S+\.\S+$/.test(v("p-email"))){$("perr").textContent="Please add your first name, last name and a valid email address.";return}
-  $("perr").textContent="";busy=true;$("psend").disabled=true;$("psend").textContent="Opening the payment page...";
+  $("perr").textContent="";busy=true;if(window.cgt)cgt("begin_checkout",{currency:"USD",value:due()});$("psend").disabled=true;$("psend").textContent="Opening the payment page...";
   const d=new FormData();Object.keys(send).forEach(x=>d.append(x,send[x]));d.append("plan",plan);d.append("first",v("p-first"));d.append("last",v("p-last"));d.append("email",v("p-email"));d.append("phone",v("p-phone"));d.append("biz",v("p-biz"));d.append("website",$("p-web").value);
   let r=null;try{const x=await fetch("pay.php",{method:"POST",body:d});r=await x.json()}catch(x){}
   if(r&&r.ok&&r.href&&!r.manual){location.href=r.href;return}
